@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  mock-mail:
+    build:
+      context: .
+      dockerfile: Dockerfile.mock-mail
+    ports:
+      - "8025:8025"
+    volumes:
+      - ./data/mail:/var/mail
+    environment:
+      - MOCK_MAIL_HOST=0.0.0.0
+      - MOCK_MAIL_PORT=8025
+    restart: unless-stopped
+
+  engine:
+    build:
+      context: .
+      dockerfile: Dockerfile.engine
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - .:/app
+    environment:
+      - STRONG_MODEL=${STRONG_MODEL:-claude-opus-5-5}
+      - FAST_MODEL=${FAST_MODEL:-claude-sonnet-5-5}
+      - VISION_MODEL=${VISION_MODEL:-claude-sonnet-5-5}
+      - API_KEY=${API_KEY:-}
+      - DATABASE_PATH=/app/data/unattended_week.db
+      - MOCK_MAIL_HOST=mock-mail
+      - MOCK_MAIL_PORT=8025
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - MCP_TRANSPORT=streamable-http
+      - MCP_PORT=8000
+      - AUTO_APPROVE_IN_TESTS=false
+    depends_on:
+      - mock-mail
+    restart: unless-stopped
+
+volumes:
+  mail-data:

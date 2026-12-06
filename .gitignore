@@ -1,0 +1,82 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Database and local demo state
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+data/
+
+# Sealed scoring file. The agent must not ship this.
+sample_data/ground_truth.json
+**/ground_truth.json
+
+# Logs
+*.log
+
+# Testing and tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.coverage
+htmlcov/
+.tox/
+
+# OS and Office lock files
+.DS_Store
+Thumbs.db
+~$*
+desktop.ini
+
+# Docker
+.dockerignore
+
+# Results
+chaos/results/
+*.csv
+*.jsonl
+
+# Temp
+tmp/
+temp/
+*.tmp

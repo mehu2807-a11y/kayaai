@@ -1,0 +1,67 @@
+"""The path a judge will see: wait, approve once, restart, cite sources."""
+
+import os
+
+from engine.config import get_settings
+
+
+def _reset(tmp_path):
+    os.environ["DATABASE_PATH"] = str(tmp_path / "test.db")
+    os.environ["AUTO_APPROVE_IN_TESTS"] = "false"
+    os.environ["USE_FAKE_LLM"] = "true"
+    get_settings.cache_clear()
+    import engine.server as server_module
+
+    server_module._job_stores.clear()
+    server_module._job_counter = 0
+    return server_module
+
+
+def test_approval_sends_once_and_cites_risk(tmp_path):
+    server_module = _reset(tmp_path)
+    from engine.server import advance_clock, approve_action, get_log, get_state, start_job
+
+    created = start_job("Chase late submittals and rank schedule risk")
+    job_id = created["result"]["job_id"]
+
+    waiting = advance_clock(job_id, days=14)
+    assert waiting["result"]["actions"]["emails_sent"] == 0
+    assert waiting["needs_human"] is True
+    pending = waiting["result"]["pending_approvals"]
+    assert len(pending) >= 2
+    assert waiting["result"]["risk_top_10"]
+    assert waiting["findings"]
+    assert all(finding["verified"] for finding in waiting["findings"])
+    assert all(finding["evidence"] for finding in waiting["findings"])
+
+    first = pending[0]["approval_id"]
+    second = pending[1]["approval_id"]
+    approved = approve_action(first, "approved")
+    assert approved["result"]["email_sent"] is True
+    rejected = approve_action(second, "rejected")
+    assert rejected["result"]["status"] == "rejected"
+
+    again = approve_action(first, "approved")
+    assert again["result"]["message"].startswith("Already sent")
+
+    log = get_log(job_id)
+    sent = [event for event in log["result"]["events"] if event["type"] == "chase_sent"]
+    assert len(sent) == 1
+    assert sent[0]["payload"]["approval_id"] == first
+
+    server_module._job_stores.clear()
+    restored = get_state(job_id)
+    assert restored["result"]["current_day"] == 14
+    assert len(restored["result"]["items"]) == 40
+    assert chase_sent_after(job_id) == 1
+
+    later = advance_clock(job_id, days=1)
+    assert later["result"]["actions"]["emails_sent"] == 0
+    assert chase_sent_after(job_id) == 1
+
+
+def chase_sent_after(job_id: str) -> int:
+    from engine.server import get_log
+
+    log = get_log(job_id)
+    return sum(1 for event in log["result"]["events"] if event["type"] == "chase_sent")

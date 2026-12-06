@@ -1,0 +1,12 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY pyproject.toml .
+RUN pip install --no-cache-dir -e .
+
+COPY data_gen/mock_mail.py /app/mock_mail.py
+
+EXPOSE 8025
+
+CMD ["python", "-m", "mock_mail"]

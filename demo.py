@@ -1,14 +1,4 @@
-"""
-Submission demo for Unattended Week.
-
-Shows the job a project engineer would hand over, then:
-1. time moves forward and chase emails are drafted
-2. nothing is sent until a person approves
-3. one approval sends one email, and a second approval does not
-4. a rejection never sends
-5. the process can be wiped and the same job comes back from the log
-6. each schedule risk cites the project file it came from
-"""
+"""Run one expediting job from day 0 through day 15."""
 
 from __future__ import annotations
 
@@ -148,7 +138,6 @@ def main() -> None:
         print(f"  {name}: {count}")
 
     header("Done")
-    print("Record this run. It is the demo.")
 
 
 if __name__ == "__main__":

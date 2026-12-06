@@ -1,126 +1,112 @@
 # Unattended Week
 
-**Kaya AI Grand Challenge · Track 01, challenge 1.3 · Students division**
+Durable expediting agent for construction procurement. It accepts a job in plain language, keeps that job open across simulated days, and returns structured JSON.
 
-A project engineer says: “Chase every submittal and purchase order more than a week late, update the log as vendors reply, and tell me which ones put the schedule at risk.”
+Track 01, challenge 1.3, of the Kaya AI Grand Challenge. Students division.
 
-Unattended Week keeps that job open across simulated days. It drafts the chase emails, waits for a person before anything is sent, logs every step, and picks the same job back up after a restart. Schedule risk is critical-path math, and every line cites the project file it came from.
+Heet Panchal and Mehul Parakh, IIT Gandhinagar.
 
-This is an agent Amber can call. It is an MCP server. It returns JSON.
+## Job
 
-## What a run looks like
+Input:
 
-On the synthetic project (seed 42, 40 items, 60 activities):
+> Chase every submittal and purchase order more than a week late, update the log as vendors reply, and tell me which ones put the schedule at risk.
 
-1. Jump to day 14. **35 chase emails are drafted. Zero are sent.**
-2. Approve one vendor and reject the next. **One email is in the log.**
-3. Approve the same email again. **Still one email.**
-4. Wipe the process memory. The job is still on day 14, with the same 40 items and the same sent email.
-5. Move to day 15. The approved vendor is not emailed again. If that vendor replies, the commitment is written into the log and the risk list is recalculated.
-6. The report lists the late items whose slip is longer than their schedule float. Each finding quotes `sample_data/world.json` and `sample_data/schedule.json`.
+Output:
 
-Record `python demo.py` for the video. The whole run takes a few seconds.
+- Chase emails, sent only after an explicit approval
+- An updated log of vendor replies and commitments
+- A schedule-risk report with a quote for every finding
+- The full event history, so the same job can be resumed after a restart
 
-## Setup
+Another agent calls it over MCP. Every tool returns one envelope: `result`, `findings`, `confidence`, `needs_human`, `needs_human_reason`, `model`, `cost_usd`, `latency_ms`.
 
-Python 3.11 or newer.
+## Behavior
+
+An item is chased only when it is more than 7 simulated days late, at most once every 3 days, and at most twice without an answer. A third chase is not sent. The item is escalated.
+
+`send_email` and `place_order` wait for approval. A rejection sends nothing. Approving the same action again does not send a second email.
+
+Time comes from the event log. State is rebuilt by replaying that log. The outbox records an intent and a result, and will not perform a completed send a second time.
+
+Schedule risk is critical-path float compared with expected slip. High risk means the slip is longer than the float on that activity. A finding is returned only when its quote is present in the cited file. If a quote cannot be found, confidence is 0 and `needs_human` is true.
+
+Vendor replies are labeled `confirmed_date`, `tentative`, `refusal`, or `unrelated`. The label is kept only when the supporting quote occurs in the reply. A tentative reply does not move the delivery date.
+
+On the included project (seed 42), day 14 produces 35 drafted chase emails and sends none. One approval sends one email. The following day does not send that email again.
+
+## Layout
+
+```
+engine/            Job runtime: log, clock, policy, approval, outbox, risk, MCP server
+data_gen/          Synthetic project generator and vendor simulator
+sample_data/       Public world and schedule cited by findings
+tests/             Unit, integration, and end-to-end tests
+chaos/             Failure harness for crash and replay
+deck/              Pitch deck
+demo.py            Scripted run of one job from day 0 to day 15
+```
+
+## Requirements
+
+Python 3.11 or newer. No API key is required.
+
+## Install
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -e .
 copy .env.example .env
-python demo.py
 ```
 
-No API key is required. Chase decisions, the clock, approvals, and the risk ranking do not call a model.
-
-Start the MCP server for Amber:
+## Run
 
 ```powershell
+python demo.py
+python -m pytest tests -q
 python -m engine.server
 ```
 
-That serves HTTP on port 8000. Set `MCP_TRANSPORT=stdio` if you want stdio instead.
+The server listens on port 8000. Set `MCP_TRANSPORT=stdio` to use stdio instead of HTTP.
 
-Tests:
+Docker:
 
 ```powershell
-python -m pytest tests -q
+docker compose up
 ```
-
-143 tests cover the envelope, the chase rules, the approval gate, crash-style outbox recovery, and the submission path above.
 
 ## MCP tools
 
-| Tool | What it does |
+| Tool | Purpose |
 |---|---|
-| `start_job(job_text)` | Opens a durable job from the plain-English request |
-| `advance_clock(job_id, days)` | Moves simulated time, drafts chases, applies replies, refreshes risk |
-| `approve_action(approval_id, decision)` | `approved` sends that one email. `rejected` sends nothing. Repeating an approval does not send again |
-| `get_state(job_id)` | Rebuilds the job from the event log, including emails still waiting |
-| `get_log(job_id)` | Returns every event in order |
+| `start_job(job_text)` | Open a durable job |
+| `advance_clock(job_id, days)` | Advance simulated time, draft chases, apply replies, refresh risk |
+| `approve_action(approval_id, decision)` | `approved` sends that email once. `rejected` sends nothing |
+| `get_state(job_id)` | Rebuild current state, including approvals still waiting |
+| `get_log(job_id)` | Return the event log in order |
 
-Every tool returns the same JSON envelope: `result`, `findings`, `confidence`, `needs_human`, `needs_human_reason`, `model`, `cost_usd`, `latency_ms`.
+`needs_human` is true while chase emails are waiting for a decision.
 
-`needs_human` is true while chase emails are waiting. Those emails are not sent until `approve_action`.
+## Models and cost
 
-## Models, cost, time
+| Component | Implementation | Cost |
+|---|---|---|
+| Chase policy, clock, approvals, outbox, critical path | `deterministic-policy-v1` | $0 |
+| Reply labels | `fake-llm-v1`, quote-checked | $0 |
 
-| Piece | What runs | Cost | Time |
-|---|---|---|---|
-| Chase policy, clock, approvals, idempotency, critical path | `deterministic-policy-v1` (Python) | $0 | Opening the job is under half a second on a laptop. A clock step is faster |
-| Vendor-reply labels | `fake-llm-v1`, a quote-checked classifier | $0 | Local |
+Opening a job takes under half a second on a laptop. A clock step is shorter.
 
-A reply is accepted only when the quoted words are in the reply. “Targeting next week, subject to approval” stays tentative and does not move the delivery date. A date that is not in the text is not used.
-
-To use a hosted model for reply wording only, set `USE_FAKE_LLM=false`, `FAST_MODEL`, and `API_KEY` in `.env`. The policy engine still decides what is late, what is risky, and what may be sent. Do not put a key in the repo.
+A hosted model can classify reply wording only. Set `USE_FAKE_LLM=false`, `FAST_MODEL`, and `API_KEY`. Policy, risk, and approval stay in Python. The key is read from the environment.
 
 ## Data
 
-The project is synthetic and regenerated from seed 42 by `python -m data_gen.make_world --seed 42 --output sample_data`.
+The sample project is generated, not taken from a client and not scraped.
 
-- 20 fictional suppliers, all on `.example` addresses
-- 40 submittals and purchase orders
-- 60 schedule activities
-- Five scripted reply styles: late, vague, two replies, silent, and a changed date
+```powershell
+python -m data_gen.make_world --seed 42 --output sample_data
+```
 
-`sample_data/world.json` and `sample_data/schedule.json` are the public files the findings quote. The generator can also write a sealed `ground_truth.json` for scoring. That file is not an input to the agent. Nothing here is a real company’s document.
+Seed 42 produces 20 fictional companies on the `.example` domain, 40 submittals and purchase orders, and 60 schedule activities. Vendor replies follow one of five scripts: late, vague, two replies, no reply, or a changed date.
 
-## Rules this entry follows
-
-- A person approves `send_email` before it happens. `place_order` is in the same gate.
-- Every action and every approval is an event in SQLite.
-- Restarting the process rebuilds the job from that log and does not send the same email twice.
-- Risk findings quote the item row and the schedule activity. If a quote cannot be found, confidence drops to 0 and the result is handed back to a person.
-- Supplier names, dates, and model numbers in the sample are generated. They are not claimed to be real products.
-
-## Record the 5-minute video
-
-Run `python demo.py` full screen and talk over these beats. Keep it under 5 minutes.
-
-1. Read the job sentence.
-2. Point at “35 chase emails” and “Emails sent: 0”.
-3. Approve Quarry Concrete. Reject Ironwharf Steel, who never replies.
-4. Approve Quarry again and show the log still has one chase.
-5. Show the restart: same job, same day, same sent email.
-6. Day 15: Quarry confirms day 10, and no second email goes out.
-7. Scroll the risk list and open one quote in `sample_data/world.json`.
-
-## Slides
-
-`deck/Unattended_Week_pitch_deck.pptx`
-
-Team:
-
-- Heet Panchal, IIT Gandhinagar
-- Mehul Parakh, IIT Gandhinagar
-
-## Submission
-
-- Track: **01 — Amber General Intelligence**
-- Challenge: **1.3 — Work that takes days, not minutes**
-- Division: **Students**
-- Repo: this folder
-- Demo: the video of `python demo.py`
-- Deck: `deck/Unattended_Week_pitch_deck.pptx`
+Findings quote `sample_data/world.json` and `sample_data/schedule.json`. The generator can also write `ground_truth.json` for scoring. That file is not read by the agent.

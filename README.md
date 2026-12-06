@@ -4,7 +4,7 @@ Durable expediting agent for construction procurement. It accepts a job in plain
 
 Track 01, challenge 1.3, of the Kaya AI Grand Challenge. Students division.
 
-Heet Panchal and Mehul Parakh, IIT Gandhinagar.
+Heet Panchal , Mehul Parakh, Parth Jain.
 
 https://github.com/mehu2807-a11y/kayaai
 

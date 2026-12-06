@@ -1,0 +1,1024 @@
+{
+  "activities": [
+    {
+      "activity_id": "A01",
+      "duration_days": 4,
+      "name": "Activity 01",
+      "predecessors": []
+    },
+    {
+      "activity_id": "A02",
+      "duration_days": 4,
+      "name": "Activity 02",
+      "predecessors": [
+        "A01"
+      ]
+    },
+    {
+      "activity_id": "A03",
+      "duration_days": 4,
+      "name": "Activity 03",
+      "predecessors": [
+        "A02"
+      ]
+    },
+    {
+      "activity_id": "A04",
+      "duration_days": 4,
+      "name": "Activity 04",
+      "predecessors": [
+        "A03"
+      ]
+    },
+    {
+      "activity_id": "A05",
+      "duration_days": 4,
+      "name": "Activity 05",
+      "predecessors": [
+        "A04"
+      ]
+    },
+    {
+      "activity_id": "A06",
+      "duration_days": 4,
+      "name": "Activity 06",
+      "predecessors": [
+        "A05"
+      ]
+    },
+    {
+      "activity_id": "A07",
+      "duration_days": 4,
+      "name": "Activity 07",
+      "predecessors": [
+        "A06"
+      ]
+    },
+    {
+      "activity_id": "A08",
+      "duration_days": 4,
+      "name": "Activity 08",
+      "predecessors": [
+        "A07"
+      ]
+    },
+    {
+      "activity_id": "A09",
+      "duration_days": 4,
+      "name": "Activity 09",
+      "predecessors": [
+        "A08"
+      ]
+    },
+    {
+      "activity_id": "A10",
+      "duration_days": 4,
+      "name": "Activity 10",
+      "predecessors": [
+        "A09"
+      ]
+    },
+    {
+      "activity_id": "A11",
+      "duration_days": 4,
+      "name": "Activity 11",
+      "predecessors": [
+        "A10"
+      ]
+    },
+    {
+      "activity_id": "A12",
+      "duration_days": 4,
+      "name": "Activity 12",
+      "predecessors": [
+        "A11"
+      ]
+    },
+    {
+      "activity_id": "A13",
+      "duration_days": 4,
+      "name": "Activity 13",
+      "predecessors": [
+        "A12"
+      ]
+    },
+    {
+      "activity_id": "A14",
+      "duration_days": 4,
+      "name": "Activity 14",
+      "predecessors": [
+        "A13"
+      ]
+    },
+    {
+      "activity_id": "A15",
+      "duration_days": 4,
+      "name": "Activity 15",
+      "predecessors": [
+        "A14"
+      ]
+    },
+    {
+      "activity_id": "A16",
+      "duration_days": 4,
+      "name": "Activity 16",
+      "predecessors": [
+        "A15"
+      ]
+    },
+    {
+      "activity_id": "A17",
+      "duration_days": 4,
+      "name": "Activity 17",
+      "predecessors": [
+        "A16"
+      ]
+    },
+    {
+      "activity_id": "A18",
+      "duration_days": 4,
+      "name": "Activity 18",
+      "predecessors": [
+        "A17"
+      ]
+    },
+    {
+      "activity_id": "A19",
+      "duration_days": 4,
+      "name": "Activity 19",
+      "predecessors": [
+        "A18"
+      ]
+    },
+    {
+      "activity_id": "A20",
+      "duration_days": 4,
+      "name": "Activity 20",
+      "predecessors": [
+        "A19"
+      ]
+    },
+    {
+      "activity_id": "A21",
+      "duration_days": 4,
+      "name": "Activity 21",
+      "predecessors": [
+        "A20"
+      ]
+    },
+    {
+      "activity_id": "A22",
+      "duration_days": 4,
+      "name": "Activity 22",
+      "predecessors": [
+        "A21"
+      ]
+    },
+    {
+      "activity_id": "A23",
+      "duration_days": 4,
+      "name": "Activity 23",
+      "predecessors": [
+        "A22"
+      ]
+    },
+    {
+      "activity_id": "A24",
+      "duration_days": 4,
+      "name": "Activity 24",
+      "predecessors": [
+        "A23"
+      ]
+    },
+    {
+      "activity_id": "A25",
+      "duration_days": 4,
+      "name": "Activity 25",
+      "predecessors": [
+        "A24"
+      ]
+    },
+    {
+      "activity_id": "A26",
+      "duration_days": 4,
+      "name": "Activity 26",
+      "predecessors": [
+        "A25"
+      ]
+    },
+    {
+      "activity_id": "A27",
+      "duration_days": 4,
+      "name": "Activity 27",
+      "predecessors": [
+        "A26"
+      ]
+    },
+    {
+      "activity_id": "A28",
+      "duration_days": 4,
+      "name": "Activity 28",
+      "predecessors": [
+        "A27"
+      ]
+    },
+    {
+      "activity_id": "A29",
+      "duration_days": 4,
+      "name": "Activity 29",
+      "predecessors": [
+        "A28"
+      ]
+    },
+    {
+      "activity_id": "A30",
+      "duration_days": 4,
+      "name": "Activity 30",
+      "predecessors": [
+        "A29"
+      ]
+    },
+    {
+      "activity_id": "A31",
+      "duration_days": 1,
+      "name": "Activity 31",
+      "predecessors": []
+    },
+    {
+      "activity_id": "A32",
+      "duration_days": 1,
+      "name": "Activity 32",
+      "predecessors": [
+        "A31"
+      ]
+    },
+    {
+      "activity_id": "A33",
+      "duration_days": 1,
+      "name": "Activity 33",
+      "predecessors": [
+        "A32"
+      ]
+    },
+    {
+      "activity_id": "A34",
+      "duration_days": 1,
+      "name": "Activity 34",
+      "predecessors": [
+        "A33"
+      ]
+    },
+    {
+      "activity_id": "A35",
+      "duration_days": 1,
+      "name": "Activity 35",
+      "predecessors": [
+        "A34"
+      ]
+    },
+    {
+      "activity_id": "A36",
+      "duration_days": 1,
+      "name": "Activity 36",
+      "predecessors": [
+        "A35"
+      ]
+    },
+    {
+      "activity_id": "A37",
+      "duration_days": 1,
+      "name": "Activity 37",
+      "predecessors": [
+        "A36"
+      ]
+    },
+    {
+      "activity_id": "A38",
+      "duration_days": 1,
+      "name": "Activity 38",
+      "predecessors": [
+        "A37"
+      ]
+    },
+    {
+      "activity_id": "A39",
+      "duration_days": 1,
+      "name": "Activity 39",
+      "predecessors": [
+        "A38"
+      ]
+    },
+    {
+      "activity_id": "A40",
+      "duration_days": 1,
+      "name": "Activity 40",
+      "predecessors": [
+        "A39"
+      ]
+    },
+    {
+      "activity_id": "A41",
+      "duration_days": 1,
+      "name": "Activity 41",
+      "predecessors": [
+        "A40"
+      ]
+    },
+    {
+      "activity_id": "A42",
+      "duration_days": 1,
+      "name": "Activity 42",
+      "predecessors": [
+        "A41"
+      ]
+    },
+    {
+      "activity_id": "A43",
+      "duration_days": 1,
+      "name": "Activity 43",
+      "predecessors": [
+        "A42"
+      ]
+    },
+    {
+      "activity_id": "A44",
+      "duration_days": 1,
+      "name": "Activity 44",
+      "predecessors": [
+        "A43"
+      ]
+    },
+    {
+      "activity_id": "A45",
+      "duration_days": 1,
+      "name": "Activity 45",
+      "predecessors": [
+        "A44"
+      ]
+    },
+    {
+      "activity_id": "A46",
+      "duration_days": 1,
+      "name": "Activity 46",
+      "predecessors": []
+    },
+    {
+      "activity_id": "A47",
+      "duration_days": 1,
+      "name": "Activity 47",
+      "predecessors": [
+        "A46"
+      ]
+    },
+    {
+      "activity_id": "A48",
+      "duration_days": 1,
+      "name": "Activity 48",
+      "predecessors": [
+        "A47"
+      ]
+    },
+    {
+      "activity_id": "A49",
+      "duration_days": 1,
+      "name": "Activity 49",
+      "predecessors": [
+        "A48"
+      ]
+    },
+    {
+      "activity_id": "A50",
+      "duration_days": 1,
+      "name": "Activity 50",
+      "predecessors": [
+        "A49"
+      ]
+    },
+    {
+      "activity_id": "A51",
+      "duration_days": 1,
+      "name": "Activity 51",
+      "predecessors": [
+        "A50"
+      ]
+    },
+    {
+      "activity_id": "A52",
+      "duration_days": 1,
+      "name": "Activity 52",
+      "predecessors": [
+        "A51"
+      ]
+    },
+    {
+      "activity_id": "A53",
+      "duration_days": 1,
+      "name": "Activity 53",
+      "predecessors": [
+        "A52"
+      ]
+    },
+    {
+      "activity_id": "A54",
+      "duration_days": 1,
+      "name": "Activity 54",
+      "predecessors": [
+        "A53"
+      ]
+    },
+    {
+      "activity_id": "A55",
+      "duration_days": 1,
+      "name": "Activity 55",
+      "predecessors": [
+        "A54"
+      ]
+    },
+    {
+      "activity_id": "A56",
+      "duration_days": 1,
+      "name": "Activity 56",
+      "predecessors": [
+        "A55"
+      ]
+    },
+    {
+      "activity_id": "A57",
+      "duration_days": 1,
+      "name": "Activity 57",
+      "predecessors": [
+        "A56"
+      ]
+    },
+    {
+      "activity_id": "A58",
+      "duration_days": 1,
+      "name": "Activity 58",
+      "predecessors": [
+        "A57"
+      ]
+    },
+    {
+      "activity_id": "A59",
+      "duration_days": 1,
+      "name": "Activity 59",
+      "predecessors": [
+        "A58"
+      ]
+    },
+    {
+      "activity_id": "A60",
+      "duration_days": 1,
+      "name": "Activity 60",
+      "predecessors": [
+        "A59"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "activity_id": "A01",
+      "description": "Synthetic submittal 01",
+      "due_day": -9,
+      "item_id": "I001",
+      "item_type": "submittal",
+      "vendor": "Northline Electric",
+      "vendor_email": "bids@northline-electric.example",
+      "vendor_id": "V001"
+    },
+    {
+      "activity_id": "A02",
+      "description": "Synthetic purchase order 02",
+      "due_day": -7,
+      "item_id": "I002",
+      "item_type": "purchase_order",
+      "vendor": "Harbor Switchgear",
+      "vendor_email": "bids@harbor-switchgear.example",
+      "vendor_id": "V002"
+    },
+    {
+      "activity_id": "A03",
+      "description": "Synthetic submittal 03",
+      "due_day": 1,
+      "item_id": "I003",
+      "item_type": "submittal",
+      "vendor": "Kestrel Controls",
+      "vendor_email": "bids@kestrel-controls.example",
+      "vendor_id": "V003"
+    },
+    {
+      "activity_id": "A04",
+      "description": "Synthetic purchase order 04",
+      "due_day": 1,
+      "item_id": "I004",
+      "item_type": "purchase_order",
+      "vendor": "Redwood Mechanical",
+      "vendor_email": "bids@redwood-mechanical.example",
+      "vendor_id": "V004"
+    },
+    {
+      "activity_id": "A05",
+      "description": "Synthetic submittal 05",
+      "due_day": -10,
+      "item_id": "I005",
+      "item_type": "submittal",
+      "vendor": "Sable Busway",
+      "vendor_email": "bids@sable-busway.example",
+      "vendor_id": "V005"
+    },
+    {
+      "activity_id": "A06",
+      "description": "Synthetic purchase order 06",
+      "due_day": -3,
+      "item_id": "I006",
+      "item_type": "purchase_order",
+      "vendor": "Meridian Panels",
+      "vendor_email": "bids@meridian-panels.example",
+      "vendor_id": "V006"
+    },
+    {
+      "activity_id": "A07",
+      "description": "Synthetic submittal 07",
+      "due_day": -12,
+      "item_id": "I007",
+      "item_type": "submittal",
+      "vendor": "Oak and Cable",
+      "vendor_email": "bids@oak-and-cable.example",
+      "vendor_id": "V007"
+    },
+    {
+      "activity_id": "A08",
+      "description": "Synthetic purchase order 08",
+      "due_day": -2,
+      "item_id": "I008",
+      "item_type": "purchase_order",
+      "vendor": "Westpier Transformers",
+      "vendor_email": "bids@westpier-transformers.example",
+      "vendor_id": "V008"
+    },
+    {
+      "activity_id": "A09",
+      "description": "Synthetic submittal 09",
+      "due_day": 4,
+      "item_id": "I009",
+      "item_type": "submittal",
+      "vendor": "Lumen Distribution",
+      "vendor_email": "bids@lumen-distribution.example",
+      "vendor_id": "V009"
+    },
+    {
+      "activity_id": "A10",
+      "description": "Synthetic purchase order 10",
+      "due_day": -6,
+      "item_id": "I010",
+      "item_type": "purchase_order",
+      "vendor": "Copperline Gear",
+      "vendor_email": "bids@copperline-gear.example",
+      "vendor_id": "V010"
+    },
+    {
+      "activity_id": "A11",
+      "description": "Synthetic submittal 11",
+      "due_day": -11,
+      "item_id": "I011",
+      "item_type": "submittal",
+      "vendor": "Fieldstone HVAC",
+      "vendor_email": "bids@fieldstone-hvac.example",
+      "vendor_id": "V011"
+    },
+    {
+      "activity_id": "A12",
+      "description": "Synthetic purchase order 12",
+      "due_day": -6,
+      "item_id": "I012",
+      "item_type": "purchase_order",
+      "vendor": "Brightspan Lighting",
+      "vendor_email": "bids@brightspan-lighting.example",
+      "vendor_id": "V012"
+    },
+    {
+      "activity_id": "A13",
+      "description": "Synthetic submittal 13",
+      "due_day": -4,
+      "item_id": "I013",
+      "item_type": "submittal",
+      "vendor": "Ironwharf Steel",
+      "vendor_email": "bids@ironwharf-steel.example",
+      "vendor_id": "V013"
+    },
+    {
+      "activity_id": "A14",
+      "description": "Synthetic purchase order 14",
+      "due_day": 0,
+      "item_id": "I014",
+      "item_type": "purchase_order",
+      "vendor": "Palisade Fire Protection",
+      "vendor_email": "bids@palisade-fire-protection.example",
+      "vendor_id": "V014"
+    },
+    {
+      "activity_id": "A15",
+      "description": "Synthetic submittal 15",
+      "due_day": -8,
+      "item_id": "I015",
+      "item_type": "submittal",
+      "vendor": "Driftwood Doors",
+      "vendor_email": "bids@driftwood-doors.example",
+      "vendor_id": "V015"
+    },
+    {
+      "activity_id": "A16",
+      "description": "Synthetic purchase order 16",
+      "due_day": 3,
+      "item_id": "I016",
+      "item_type": "purchase_order",
+      "vendor": "Highwater Pumps",
+      "vendor_email": "bids@highwater-pumps.example",
+      "vendor_id": "V016"
+    },
+    {
+      "activity_id": "A17",
+      "description": "Synthetic submittal 17",
+      "due_day": -8,
+      "item_id": "I017",
+      "item_type": "submittal",
+      "vendor": "Quarry Concrete",
+      "vendor_email": "bids@quarry-concrete.example",
+      "vendor_id": "V017"
+    },
+    {
+      "activity_id": "A18",
+      "description": "Synthetic purchase order 18",
+      "due_day": 7,
+      "item_id": "I018",
+      "item_type": "purchase_order",
+      "vendor": "Nimbus Cooling",
+      "vendor_email": "bids@nimbus-cooling.example",
+      "vendor_id": "V018"
+    },
+    {
+      "activity_id": "A19",
+      "description": "Synthetic submittal 19",
+      "due_day": -8,
+      "item_id": "I019",
+      "item_type": "submittal",
+      "vendor": "Trailhead Safety",
+      "vendor_email": "bids@trailhead-safety.example",
+      "vendor_id": "V019"
+    },
+    {
+      "activity_id": "A20",
+      "description": "Synthetic purchase order 20",
+      "due_day": 1,
+      "item_id": "I020",
+      "item_type": "purchase_order",
+      "vendor": "Eastbank Cabling",
+      "vendor_email": "bids@eastbank-cabling.example",
+      "vendor_id": "V020"
+    },
+    {
+      "activity_id": "A21",
+      "description": "Synthetic submittal 21",
+      "due_day": -9,
+      "item_id": "I021",
+      "item_type": "submittal",
+      "vendor": "Northline Electric",
+      "vendor_email": "bids@northline-electric.example",
+      "vendor_id": "V001"
+    },
+    {
+      "activity_id": "A22",
+      "description": "Synthetic purchase order 22",
+      "due_day": -8,
+      "item_id": "I022",
+      "item_type": "purchase_order",
+      "vendor": "Harbor Switchgear",
+      "vendor_email": "bids@harbor-switchgear.example",
+      "vendor_id": "V002"
+    },
+    {
+      "activity_id": "A23",
+      "description": "Synthetic submittal 23",
+      "due_day": -7,
+      "item_id": "I023",
+      "item_type": "submittal",
+      "vendor": "Kestrel Controls",
+      "vendor_email": "bids@kestrel-controls.example",
+      "vendor_id": "V003"
+    },
+    {
+      "activity_id": "A24",
+      "description": "Synthetic purchase order 24",
+      "due_day": 1,
+      "item_id": "I024",
+      "item_type": "purchase_order",
+      "vendor": "Redwood Mechanical",
+      "vendor_email": "bids@redwood-mechanical.example",
+      "vendor_id": "V004"
+    },
+    {
+      "activity_id": "A25",
+      "description": "Synthetic submittal 25",
+      "due_day": -6,
+      "item_id": "I025",
+      "item_type": "submittal",
+      "vendor": "Sable Busway",
+      "vendor_email": "bids@sable-busway.example",
+      "vendor_id": "V005"
+    },
+    {
+      "activity_id": "A26",
+      "description": "Synthetic purchase order 26",
+      "due_day": -2,
+      "item_id": "I026",
+      "item_type": "purchase_order",
+      "vendor": "Meridian Panels",
+      "vendor_email": "bids@meridian-panels.example",
+      "vendor_id": "V006"
+    },
+    {
+      "activity_id": "A27",
+      "description": "Synthetic submittal 27",
+      "due_day": 3,
+      "item_id": "I027",
+      "item_type": "submittal",
+      "vendor": "Oak and Cable",
+      "vendor_email": "bids@oak-and-cable.example",
+      "vendor_id": "V007"
+    },
+    {
+      "activity_id": "A28",
+      "description": "Synthetic purchase order 28",
+      "due_day": -5,
+      "item_id": "I028",
+      "item_type": "purchase_order",
+      "vendor": "Westpier Transformers",
+      "vendor_email": "bids@westpier-transformers.example",
+      "vendor_id": "V008"
+    },
+    {
+      "activity_id": "A29",
+      "description": "Synthetic submittal 29",
+      "due_day": -4,
+      "item_id": "I029",
+      "item_type": "submittal",
+      "vendor": "Lumen Distribution",
+      "vendor_email": "bids@lumen-distribution.example",
+      "vendor_id": "V009"
+    },
+    {
+      "activity_id": "A30",
+      "description": "Synthetic purchase order 30",
+      "due_day": -1,
+      "item_id": "I030",
+      "item_type": "purchase_order",
+      "vendor": "Copperline Gear",
+      "vendor_email": "bids@copperline-gear.example",
+      "vendor_id": "V010"
+    },
+    {
+      "activity_id": "A31",
+      "description": "Synthetic submittal 31",
+      "due_day": -10,
+      "item_id": "I031",
+      "item_type": "submittal",
+      "vendor": "Fieldstone HVAC",
+      "vendor_email": "bids@fieldstone-hvac.example",
+      "vendor_id": "V011"
+    },
+    {
+      "activity_id": "A32",
+      "description": "Synthetic purchase order 32",
+      "due_day": -3,
+      "item_id": "I032",
+      "item_type": "purchase_order",
+      "vendor": "Brightspan Lighting",
+      "vendor_email": "bids@brightspan-lighting.example",
+      "vendor_id": "V012"
+    },
+    {
+      "activity_id": "A33",
+      "description": "Synthetic submittal 33",
+      "due_day": 6,
+      "item_id": "I033",
+      "item_type": "submittal",
+      "vendor": "Ironwharf Steel",
+      "vendor_email": "bids@ironwharf-steel.example",
+      "vendor_id": "V013"
+    },
+    {
+      "activity_id": "A34",
+      "description": "Synthetic purchase order 34",
+      "due_day": -11,
+      "item_id": "I034",
+      "item_type": "purchase_order",
+      "vendor": "Palisade Fire Protection",
+      "vendor_email": "bids@palisade-fire-protection.example",
+      "vendor_id": "V014"
+    },
+    {
+      "activity_id": "A35",
+      "description": "Synthetic submittal 35",
+      "due_day": -6,
+      "item_id": "I035",
+      "item_type": "submittal",
+      "vendor": "Driftwood Doors",
+      "vendor_email": "bids@driftwood-doors.example",
+      "vendor_id": "V015"
+    },
+    {
+      "activity_id": "A36",
+      "description": "Synthetic purchase order 36",
+      "due_day": 0,
+      "item_id": "I036",
+      "item_type": "purchase_order",
+      "vendor": "Highwater Pumps",
+      "vendor_email": "bids@highwater-pumps.example",
+      "vendor_id": "V016"
+    },
+    {
+      "activity_id": "A37",
+      "description": "Synthetic submittal 37",
+      "due_day": 0,
+      "item_id": "I037",
+      "item_type": "submittal",
+      "vendor": "Quarry Concrete",
+      "vendor_email": "bids@quarry-concrete.example",
+      "vendor_id": "V017"
+    },
+    {
+      "activity_id": "A38",
+      "description": "Synthetic purchase order 38",
+      "due_day": 1,
+      "item_id": "I038",
+      "item_type": "purchase_order",
+      "vendor": "Nimbus Cooling",
+      "vendor_email": "bids@nimbus-cooling.example",
+      "vendor_id": "V018"
+    },
+    {
+      "activity_id": "A39",
+      "description": "Synthetic submittal 39",
+      "due_day": -1,
+      "item_id": "I039",
+      "item_type": "submittal",
+      "vendor": "Trailhead Safety",
+      "vendor_email": "bids@trailhead-safety.example",
+      "vendor_id": "V019"
+    },
+    {
+      "activity_id": "A40",
+      "description": "Synthetic purchase order 40",
+      "due_day": -10,
+      "item_id": "I040",
+      "item_type": "purchase_order",
+      "vendor": "Eastbank Cabling",
+      "vendor_email": "bids@eastbank-cabling.example",
+      "vendor_id": "V020"
+    }
+  ],
+  "schema_version": "1.0",
+  "seed": 99,
+  "vendors": [
+    {
+      "behavior": "vague_reply",
+      "email": "bids@northline-electric.example",
+      "name": "Northline Electric",
+      "reply_delay_days": 0,
+      "vendor_id": "V001"
+    },
+    {
+      "behavior": "double_reply",
+      "email": "bids@harbor-switchgear.example",
+      "name": "Harbor Switchgear",
+      "reply_delay_days": 0,
+      "vendor_id": "V002"
+    },
+    {
+      "behavior": "never_replies",
+      "email": "bids@kestrel-controls.example",
+      "name": "Kestrel Controls",
+      "reply_delay_days": 0,
+      "vendor_id": "V003"
+    },
+    {
+      "behavior": "changes_date",
+      "email": "bids@redwood-mechanical.example",
+      "name": "Redwood Mechanical",
+      "reply_delay_days": 0,
+      "vendor_id": "V004"
+    },
+    {
+      "behavior": "replies_late",
+      "email": "bids@sable-busway.example",
+      "name": "Sable Busway",
+      "reply_delay_days": 5,
+      "vendor_id": "V005"
+    },
+    {
+      "behavior": "vague_reply",
+      "email": "bids@meridian-panels.example",
+      "name": "Meridian Panels",
+      "reply_delay_days": 0,
+      "vendor_id": "V006"
+    },
+    {
+      "behavior": "double_reply",
+      "email": "bids@oak-and-cable.example",
+      "name": "Oak and Cable",
+      "reply_delay_days": 0,
+      "vendor_id": "V007"
+    },
+    {
+      "behavior": "never_replies",
+      "email": "bids@westpier-transformers.example",
+      "name": "Westpier Transformers",
+      "reply_delay_days": 0,
+      "vendor_id": "V008"
+    },
+    {
+      "behavior": "changes_date",
+      "email": "bids@lumen-distribution.example",
+      "name": "Lumen Distribution",
+      "reply_delay_days": 0,
+      "vendor_id": "V009"
+    },
+    {
+      "behavior": "replies_late",
+      "email": "bids@copperline-gear.example",
+      "name": "Copperline Gear",
+      "reply_delay_days": 5,
+      "vendor_id": "V010"
+    },
+    {
+      "behavior": "vague_reply",
+      "email": "bids@fieldstone-hvac.example",
+      "name": "Fieldstone HVAC",
+      "reply_delay_days": 0,
+      "vendor_id": "V011"
+    },
+    {
+      "behavior": "double_reply",
+      "email": "bids@brightspan-lighting.example",
+      "name": "Brightspan Lighting",
+      "reply_delay_days": 0,
+      "vendor_id": "V012"
+    },
+    {
+      "behavior": "never_replies",
+      "email": "bids@ironwharf-steel.example",
+      "name": "Ironwharf Steel",
+      "reply_delay_days": 0,
+      "vendor_id": "V013"
+    },
+    {
+      "behavior": "changes_date",
+      "email": "bids@palisade-fire-protection.example",
+      "name": "Palisade Fire Protection",
+      "reply_delay_days": 0,
+      "vendor_id": "V014"
+    },
+    {
+      "behavior": "replies_late",
+      "email": "bids@driftwood-doors.example",
+      "name": "Driftwood Doors",
+      "reply_delay_days": 3,
+      "vendor_id": "V015"
+    },
+    {
+      "behavior": "vague_reply",
+      "email": "bids@highwater-pumps.example",
+      "name": "Highwater Pumps",
+      "reply_delay_days": 0,
+      "vendor_id": "V016"
+    },
+    {
+      "behavior": "double_reply",
+      "email": "bids@quarry-concrete.example",
+      "name": "Quarry Concrete",
+      "reply_delay_days": 0,
+      "vendor_id": "V017"
+    },
+    {
+      "behavior": "never_replies",
+      "email": "bids@nimbus-cooling.example",
+      "name": "Nimbus Cooling",
+      "reply_delay_days": 0,
+      "vendor_id": "V018"
+    },
+    {
+      "behavior": "changes_date",
+      "email": "bids@trailhead-safety.example",
+      "name": "Trailhead Safety",
+      "reply_delay_days": 0,
+      "vendor_id": "V019"
+    },
+    {
+      "behavior": "replies_late",
+      "email": "bids@eastbank-cabling.example",
+      "name": "Eastbank Cabling",
+      "reply_delay_days": 6,
+      "vendor_id": "V020"
+    }
+  ]
+}

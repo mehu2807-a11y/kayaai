@@ -1,13 +1,13 @@
 [
   {
     "activity_id": "A01",
-    "duration_days": 1,
+    "duration_days": 4,
     "name": "Activity 01",
     "predecessors": []
   },
   {
     "activity_id": "A02",
-    "duration_days": 1,
+    "duration_days": 4,
     "name": "Activity 02",
     "predecessors": [
       "A01"
@@ -15,7 +15,7 @@
   },
   {
     "activity_id": "A03",
-    "duration_days": 3,
+    "duration_days": 4,
     "name": "Activity 03",
     "predecessors": [
       "A02"
@@ -23,7 +23,7 @@
   },
   {
     "activity_id": "A04",
-    "duration_days": 2,
+    "duration_days": 4,
     "name": "Activity 04",
     "predecessors": [
       "A03"
@@ -31,7 +31,7 @@
   },
   {
     "activity_id": "A05",
-    "duration_days": 2,
+    "duration_days": 4,
     "name": "Activity 05",
     "predecessors": [
       "A04"
@@ -39,7 +39,7 @@
   },
   {
     "activity_id": "A06",
-    "duration_days": 2,
+    "duration_days": 4,
     "name": "Activity 06",
     "predecessors": [
       "A05"
@@ -47,7 +47,7 @@
   },
   {
     "activity_id": "A07",
-    "duration_days": 1,
+    "duration_days": 4,
     "name": "Activity 07",
     "predecessors": [
       "A06"
@@ -55,7 +55,7 @@
   },
   {
     "activity_id": "A08",
-    "duration_days": 5,
+    "duration_days": 4,
     "name": "Activity 08",
     "predecessors": [
       "A07"
@@ -63,7 +63,7 @@
   },
   {
     "activity_id": "A09",
-    "duration_days": 1,
+    "duration_days": 4,
     "name": "Activity 09",
     "predecessors": [
       "A08"
@@ -71,7 +71,7 @@
   },
   {
     "activity_id": "A10",
-    "duration_days": 5,
+    "duration_days": 4,
     "name": "Activity 10",
     "predecessors": [
       "A09"
@@ -82,13 +82,12 @@
     "duration_days": 4,
     "name": "Activity 11",
     "predecessors": [
-      "A10",
-      "A06"
+      "A10"
     ]
   },
   {
     "activity_id": "A12",
-    "duration_days": 1,
+    "duration_days": 4,
     "name": "Activity 12",
     "predecessors": [
       "A11"
@@ -96,7 +95,7 @@
   },
   {
     "activity_id": "A13",
-    "duration_days": 1,
+    "duration_days": 4,
     "name": "Activity 13",
     "predecessors": [
       "A12"
@@ -104,7 +103,7 @@
   },
   {
     "activity_id": "A14",
-    "duration_days": 1,
+    "duration_days": 4,
     "name": "Activity 14",
     "predecessors": [
       "A13"
@@ -112,7 +111,7 @@
   },
   {
     "activity_id": "A15",
-    "duration_days": 2,
+    "duration_days": 4,
     "name": "Activity 15",
     "predecessors": [
       "A14"
@@ -120,7 +119,7 @@
   },
   {
     "activity_id": "A16",
-    "duration_days": 2,
+    "duration_days": 4,
     "name": "Activity 16",
     "predecessors": [
       "A15"
@@ -128,7 +127,7 @@
   },
   {
     "activity_id": "A17",
-    "duration_days": 5,
+    "duration_days": 4,
     "name": "Activity 17",
     "predecessors": [
       "A16"
@@ -136,7 +135,7 @@
   },
   {
     "activity_id": "A18",
-    "duration_days": 5,
+    "duration_days": 4,
     "name": "Activity 18",
     "predecessors": [
       "A17"
@@ -144,7 +143,7 @@
   },
   {
     "activity_id": "A19",
-    "duration_days": 1,
+    "duration_days": 4,
     "name": "Activity 19",
     "predecessors": [
       "A18"
@@ -152,7 +151,7 @@
   },
   {
     "activity_id": "A20",
-    "duration_days": 5,
+    "duration_days": 4,
     "name": "Activity 20",
     "predecessors": [
       "A19"
@@ -160,16 +159,15 @@
   },
   {
     "activity_id": "A21",
-    "duration_days": 2,
+    "duration_days": 4,
     "name": "Activity 21",
     "predecessors": [
-      "A20",
-      "A16"
+      "A20"
     ]
   },
   {
     "activity_id": "A22",
-    "duration_days": 5,
+    "duration_days": 4,
     "name": "Activity 22",
     "predecessors": [
       "A21"
@@ -185,7 +183,7 @@
   },
   {
     "activity_id": "A24",
-    "duration_days": 2,
+    "duration_days": 4,
     "name": "Activity 24",
     "predecessors": [
       "A23"
@@ -201,7 +199,7 @@
   },
   {
     "activity_id": "A26",
-    "duration_days": 5,
+    "duration_days": 4,
     "name": "Activity 26",
     "predecessors": [
       "A25"
@@ -209,7 +207,7 @@
   },
   {
     "activity_id": "A27",
-    "duration_days": 3,
+    "duration_days": 4,
     "name": "Activity 27",
     "predecessors": [
       "A26"
@@ -217,7 +215,7 @@
   },
   {
     "activity_id": "A28",
-    "duration_days": 1,
+    "duration_days": 4,
     "name": "Activity 28",
     "predecessors": [
       "A27"
@@ -225,7 +223,7 @@
   },
   {
     "activity_id": "A29",
-    "duration_days": 2,
+    "duration_days": 4,
     "name": "Activity 29",
     "predecessors": [
       "A28"
@@ -241,16 +239,13 @@
   },
   {
     "activity_id": "A31",
-    "duration_days": 3,
+    "duration_days": 1,
     "name": "Activity 31",
-    "predecessors": [
-      "A30",
-      "A26"
-    ]
+    "predecessors": []
   },
   {
     "activity_id": "A32",
-    "duration_days": 3,
+    "duration_days": 1,
     "name": "Activity 32",
     "predecessors": [
       "A31"
@@ -258,7 +253,7 @@
   },
   {
     "activity_id": "A33",
-    "duration_days": 2,
+    "duration_days": 1,
     "name": "Activity 33",
     "predecessors": [
       "A32"
@@ -266,7 +261,7 @@
   },
   {
     "activity_id": "A34",
-    "duration_days": 2,
+    "duration_days": 1,
     "name": "Activity 34",
     "predecessors": [
       "A33"
@@ -274,7 +269,7 @@
   },
   {
     "activity_id": "A35",
-    "duration_days": 3,
+    "duration_days": 1,
     "name": "Activity 35",
     "predecessors": [
       "A34"
@@ -298,7 +293,7 @@
   },
   {
     "activity_id": "A38",
-    "duration_days": 4,
+    "duration_days": 1,
     "name": "Activity 38",
     "predecessors": [
       "A37"
@@ -314,7 +309,7 @@
   },
   {
     "activity_id": "A40",
-    "duration_days": 3,
+    "duration_days": 1,
     "name": "Activity 40",
     "predecessors": [
       "A39"
@@ -322,16 +317,15 @@
   },
   {
     "activity_id": "A41",
-    "duration_days": 3,
+    "duration_days": 1,
     "name": "Activity 41",
     "predecessors": [
-      "A40",
-      "A36"
+      "A40"
     ]
   },
   {
     "activity_id": "A42",
-    "duration_days": 5,
+    "duration_days": 1,
     "name": "Activity 42",
     "predecessors": [
       "A41"
@@ -339,7 +333,7 @@
   },
   {
     "activity_id": "A43",
-    "duration_days": 3,
+    "duration_days": 1,
     "name": "Activity 43",
     "predecessors": [
       "A42"
@@ -355,7 +349,7 @@
   },
   {
     "activity_id": "A45",
-    "duration_days": 4,
+    "duration_days": 1,
     "name": "Activity 45",
     "predecessors": [
       "A44"
@@ -363,11 +357,9 @@
   },
   {
     "activity_id": "A46",
-    "duration_days": 5,
+    "duration_days": 1,
     "name": "Activity 46",
-    "predecessors": [
-      "A45"
-    ]
+    "predecessors": []
   },
   {
     "activity_id": "A47",
@@ -379,7 +371,7 @@
   },
   {
     "activity_id": "A48",
-    "duration_days": 4,
+    "duration_days": 1,
     "name": "Activity 48",
     "predecessors": [
       "A47"
@@ -395,7 +387,7 @@
   },
   {
     "activity_id": "A50",
-    "duration_days": 5,
+    "duration_days": 1,
     "name": "Activity 50",
     "predecessors": [
       "A49"
@@ -403,16 +395,15 @@
   },
   {
     "activity_id": "A51",
-    "duration_days": 3,
+    "duration_days": 1,
     "name": "Activity 51",
     "predecessors": [
-      "A50",
-      "A46"
+      "A50"
     ]
   },
   {
     "activity_id": "A52",
-    "duration_days": 5,
+    "duration_days": 1,
     "name": "Activity 52",
     "predecessors": [
       "A51"
@@ -420,7 +411,7 @@
   },
   {
     "activity_id": "A53",
-    "duration_days": 3,
+    "duration_days": 1,
     "name": "Activity 53",
     "predecessors": [
       "A52"
@@ -428,7 +419,7 @@
   },
   {
     "activity_id": "A54",
-    "duration_days": 5,
+    "duration_days": 1,
     "name": "Activity 54",
     "predecessors": [
       "A53"
@@ -436,7 +427,7 @@
   },
   {
     "activity_id": "A55",
-    "duration_days": 2,
+    "duration_days": 1,
     "name": "Activity 55",
     "predecessors": [
       "A54"
@@ -460,7 +451,7 @@
   },
   {
     "activity_id": "A58",
-    "duration_days": 2,
+    "duration_days": 1,
     "name": "Activity 58",
     "predecessors": [
       "A57"
@@ -468,7 +459,7 @@
   },
   {
     "activity_id": "A59",
-    "duration_days": 3,
+    "duration_days": 1,
     "name": "Activity 59",
     "predecessors": [
       "A58"

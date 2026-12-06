@@ -18,18 +18,25 @@ def generate_world(seed: int = 42) -> dict[str, Any]:
     vendors = create_all_vendors(seed)
     schedule = Schedule()
 
-    # A main chain plus independent branches gives multiple predecessors/successors.
+    # Keep the same random draws as before so item due dates do not move.
+    for _ in range(60):
+        rng.randint(1, 5)
+
+    # One long path is critical. Two short paths run beside it and carry float.
     for i in range(1, 61):
-        predecessors: tuple[str, ...] = ()
-        if i > 1:
-            predecessors = (f"A{i - 1:02d}",)
-        if i in (11, 21, 31, 41, 51):
-            # Cross-links are acyclic and create multiple predecessors.
-            predecessors = (f"A{i - 1:02d}", f"A{max(1, i - 5):02d}")
+        if i <= 30:
+            predecessors = () if i == 1 else (f"A{i - 1:02d}",)
+            duration = 4
+        elif i <= 45:
+            predecessors = () if i == 31 else (f"A{i - 1:02d}",)
+            duration = 1
+        else:
+            predecessors = () if i == 46 else (f"A{i - 1:02d}",)
+            duration = 1
         schedule.add_activity(Activity(
             activity_id=f"A{i:02d}",
             name=f"Activity {i:02d}",
-            duration_days=rng.randint(1, 5),
+            duration_days=duration,
             predecessors=predecessors,
         ))
     cpm = schedule.calculate_cpm()
@@ -105,9 +112,29 @@ def write_world(world: dict[str, Any], output_dir: str | Path) -> None:
     (output / "world.json").write_text(
         json.dumps(public, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
+    (output / "schedule.json").write_text(
+        json.dumps(public["activities"], indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
     (output / "ground_truth.json").write_text(
         json.dumps(world["ground_truth"], indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
+
+
+def load_public_project(project_dir: str | Path, root: str | Path) -> dict[str, Any] | None:
+    """Read a project directory. ground_truth.json is never opened."""
+    directory = Path(project_dir)
+    if not directory.is_absolute():
+        directory = Path(root) / directory
+    world_file = directory / "world.json"
+    if not world_file.is_file():
+        return None
+    data = json.loads(world_file.read_text(encoding="utf-8"))
+    data.pop("ground_truth", None)
+    if not data.get("items") or not data.get("activities") or not data.get("vendors"):
+        return None
+    relative = Path(project_dir).as_posix().strip("/")
+    data["_project_dir"] = relative
+    return data
 
 
 def main() -> None:

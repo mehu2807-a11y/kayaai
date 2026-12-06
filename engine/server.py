@@ -37,7 +37,8 @@ from engine.report import (
     reply_quotes_from_events,
 )
 from data_gen.mock_mail import MockMailServer
-from data_gen.make_world import generate_world
+from data_gen.make_world import load_public_project
+from engine.intake import job_is_expediting
 from data_gen.vendors import Vendor, VendorBehavior, VendorSimulator
 from engine.config import get_settings
 
@@ -53,7 +54,21 @@ def _get_next_job_id() -> str:
     return f"job-{_job_counter:06d}"
 
 
-def get_job_context(job_id: str) -> dict[str, Any]:
+def _load_job_project(event_store: EventStore, job_id: str) -> dict:
+    """Reload the project directory recorded on the job. Never opens ground truth."""
+    project_dir = "sample_data"
+    for event in event_store.get_all_events(job_id):
+        if event.type == "job_created":
+            payload = json.loads(event.payload_json)
+            project_dir = payload.get("project_dir", project_dir)
+            break
+    world = load_public_project(project_dir, _project_root())
+    if world is None:
+        raise FileNotFoundError(project_dir)
+    return world
+
+
+def get_job_context(job_id: str, world_data: dict | None = None) -> dict[str, Any]:
     """Get or create job context (event store, projections, etc.)."""
     if job_id not in _job_stores:
         db_path = Path(get_settings().database_path).parent / f"{job_id}.db"
@@ -77,9 +92,10 @@ def get_job_context(job_id: str) -> dict[str, Any]:
         use_fake = settings.use_fake_llm or not settings.api_key
         llm_client = get_llm_client(use_fake=use_fake)
 
-        # Initialize vendor simulator
-        world_data = generate_world(seed=42)
-        vendor_sim = VendorSimulator(seed=42)
+        # Initialize vendor simulator from the project file for this job.
+        if world_data is None:
+            world_data = _load_job_project(event_store, job_id)
+        vendor_sim = VendorSimulator(seed=int(world_data.get("seed", 42)))
         for vendor_data in world_data.get("vendors", []):
             vendor = Vendor(
                 vendor_id=vendor_data["vendor_id"],
@@ -259,15 +275,45 @@ mcp = FastMCP("Unattended Week Engine")
 
 
 @mcp.tool
-def start_job(job_text: str) -> dict:
+def start_job(job_text: str, project_dir: str = "sample_data") -> dict:
+    """
+    Accept a natural-language expediting job and a project directory.
+    The directory must contain world.json. ground_truth.json is not read.
+    A job that is not a submittal or purchase-order chase is refused.
+    """
     started = time.perf_counter()
-    """
-    Accept a natural-language Expediter job description.
-    Create a durable job. Generate an initial plan using deterministic policy.
-    Append the appropriate events. Return the job ID and initial status.
-    """
+    if not job_is_expediting(job_text):
+        return _finish(
+            {
+                "status": "refused",
+                "job_text": job_text,
+                "message": (
+                    "This agent chases late submittals and purchase orders. "
+                    "This request is not that job."
+                ),
+            },
+            confidence=0.0,
+            needs_human=True,
+            needs_human_reason="The request is not a submittal or purchase-order chase.",
+            started=started,
+        )
+
+    world_data = load_public_project(project_dir, _project_root())
+    if world_data is None:
+        return _finish(
+            {
+                "status": "refused",
+                "project_dir": project_dir,
+                "message": "No usable world.json was found in the project directory.",
+            },
+            confidence=0.0,
+            needs_human=True,
+            needs_human_reason="The project file is missing or incomplete.",
+            started=started,
+        )
+
     job_id = _get_next_job_id()
-    ctx = get_job_context(job_id)
+    ctx = get_job_context(job_id, world_data)
     event_store = ctx["event_store"]
     clock = ctx["clock"]
 
@@ -280,12 +326,15 @@ def start_job(job_text: str) -> dict:
         ts_sim=0,
         job_id=job_id,
         type="job_created",
-        payload_json=json.dumps({"job_text": job_text}, sort_keys=True),
+        payload_json=json.dumps(
+            {"job_text": job_text, "project_dir": world_data["_project_dir"]},
+            sort_keys=True,
+        ),
         idem_key=None
     )
     event_store.append(event)
 
-    # Load world data (for items and schedule). Ground truth stays out of the files we cite.
+    # Cite the files for this project. Ground truth is not written or read.
     world_data = ctx["world_data"]
     publish_documents(world_data, _project_root())
 
@@ -556,7 +605,7 @@ def advance_clock(job_id: str, days: int) -> dict:
     )
     needs_human = len(pending) > 0
     reason = None
-    confidence = 1.0
+    confidence = min((finding.confidence for finding in findings), default=1.0)
     if needs_human:
         reason = f"{len(pending)} chase emails are ready and have not been sent."
     if any(not row.get("source_verified") for row in risk_top_10):

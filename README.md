@@ -33,6 +33,10 @@ Schedule risk is critical-path float compared with expected slip. High risk mean
 
 Vendor replies are labeled `confirmed_date`, `tentative`, `refusal`, or `unrelated`. The label is kept only when the supporting quote occurs in the reply. A tentative reply does not move the delivery date.
 
+A risk finding quotes the item row and the schedule activity. Confidence is 1.0 when a vendor reply states the date. Confidence is 0.6 when no vendor date is on file and the slip is inferred from the due date and the current day. A missing quote sets confidence to 0 and `needs_human` to true.
+
+A request that is not a submittal or purchase-order chase is refused. No job is opened.
+
 On the included project (seed 42), day 14 produces 35 drafted chase emails and sends none. One approval sends one email. The following day does not send that email again.
 
 ## Layout
@@ -40,7 +44,8 @@ On the included project (seed 42), day 14 produces 35 drafted chase emails and s
 ```
 engine/            Job runtime: log, clock, policy, approval, outbox, risk, MCP server
 data_gen/          Synthetic project generator and vendor simulator
-sample_data/       Public world and schedule cited by findings
+sample_data/       Seed-42 world and schedule cited by the demo
+sample_projects/   A second project, seed 99, used only when passed in
 tests/             Unit, integration, and end-to-end tests
 chaos/             Failure harness for crash and replay
 deck/              Pitch deck
@@ -80,7 +85,7 @@ docker compose up
 
 | Tool | Purpose |
 |---|---|
-| `start_job(job_text)` | Open a durable job |
+| `start_job(job_text, project_dir)` | Open a durable job from `project_dir/world.json`. The default directory is `sample_data` |
 | `advance_clock(job_id, days)` | Advance simulated time, draft chases, apply replies, refresh risk |
 | `approve_action(approval_id, decision)` | `approved` sends that email once. `rejected` sends nothing |
 | `get_state(job_id)` | Rebuild current state, including approvals still waiting |
@@ -107,6 +112,8 @@ The sample project is generated, not taken from a client and not scraped.
 python -m data_gen.make_world --seed 42 --output sample_data
 ```
 
-Seed 42 produces 20 fictional companies on the `.example` domain, 40 submittals and purchase orders, and 60 schedule activities. Vendor replies follow one of five scripts: late, vague, two replies, no reply, or a changed date.
+Seed 42 produces 20 fictional companies on the `.example` domain, 40 submittals and purchase orders, and 60 schedule activities. Thirty activities form the critical path. Two shorter paths carry float, so a late item on those paths is not marked critical. Vendor replies follow one of five scripts: late, vague, two replies, no reply, or a changed date.
 
-Findings quote `sample_data/world.json` and `sample_data/schedule.json`. The generator can also write `ground_truth.json` for scoring. That file is not read by the agent.
+`sample_data` is seed 42. `sample_projects/unseen` is seed 99 and is not referenced by the demo. Pass either directory as `project_dir`.
+
+Findings quote that directory's `world.json` and `schedule.json`. The generator can also write `ground_truth.json` for scoring. That file is not read by the agent.

@@ -60,6 +60,41 @@ def test_approval_sends_once_and_cites_risk(tmp_path):
     assert chase_sent_after(job_id) == 1
 
 
+def test_refuses_a_job_it_was_not_built_for(tmp_path):
+    _reset(tmp_path)
+    from engine.server import start_job
+
+    refused = start_job("Design a site logo")
+    assert refused["result"]["status"] == "refused"
+    assert refused["needs_human"] is True
+    assert refused["confidence"] == 0.0
+
+
+def test_unseen_project_is_a_different_file(tmp_path):
+    _reset(tmp_path)
+    from engine.server import get_state, start_job
+
+    sample = start_job("Chase late submittals", project_dir="sample_data")
+    unseen = start_job("Chase late purchase orders", project_dir="sample_projects/unseen")
+    sample_due = get_state(sample["result"]["job_id"])["result"]["items"]["I001"]["due_day"]
+    unseen_due = get_state(unseen["result"]["job_id"])["result"]["items"]["I001"]["due_day"]
+    assert sample["result"]["items_count"] == 40
+    assert unseen["result"]["items_count"] == 40
+    assert sample_due != unseen_due
+
+
+def test_inferred_risk_is_not_full_confidence(tmp_path):
+    _reset(tmp_path)
+    from engine.server import advance_clock, start_job
+
+    created = start_job("Chase late submittals and rank schedule risk")
+    report = advance_clock(created["result"]["job_id"], days=14)
+    inferred = [row for row in report["result"]["risk_top_10"] if row["confidence"] < 1]
+    assert inferred
+    assert report["confidence"] == 0.6
+    assert "inferred" in report["findings"][0]["claim"]
+
+
 def chase_sent_after(job_id: str) -> int:
     from engine.server import get_log
 

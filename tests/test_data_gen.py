@@ -134,6 +134,23 @@ class TestWorldGeneration:
         types = {item["item_type"] for item in world["items"]}
         assert types == {"submittal", "purchase_order"}
 
+    def test_schedule_has_critical_path_and_float(self):
+        from engine.risk import Activity, Schedule
+
+        world = generate_world(seed=42)
+        schedule = Schedule()
+        for activity in world["activities"]:
+            schedule.add_activity(Activity(
+                activity_id=activity["activity_id"],
+                name=activity["name"],
+                duration_days=activity["duration_days"],
+                predecessors=tuple(activity["predecessors"]),
+            ))
+        results = schedule.calculate_cpm()
+        assert results["A18"].total_float == 0
+        assert results["A31"].total_float > 0
+        assert results["A46"].total_float > 0
+
     def test_activity_relationships(self):
         world = generate_world(seed=42)
         activities = {a["activity_id"]: a for a in world["activities"]}

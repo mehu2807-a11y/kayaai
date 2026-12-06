@@ -9,21 +9,32 @@ from typing import Any
 from engine.envelope import Evidence, Finding
 from engine.risk import Activity, Schedule, rank_items_by_risk
 
-WORLD_DOC = "sample_data/world.json"
-SCHEDULE_DOC = "sample_data/schedule.json"
 POLICY_MODEL = "deterministic-policy-v1"
 
 
+INFERRED_CONFIDENCE = 0.6
+
+
 def public_world(world_data: dict[str, Any]) -> dict[str, Any]:
-    """Drop sealed ground truth. The agent must not read the answer key."""
-    return {key: value for key, value in world_data.items() if key != "ground_truth"}
+    """Drop sealed ground truth and loader metadata."""
+    return {
+        key: value
+        for key, value in world_data.items()
+        if key != "ground_truth" and not key.startswith("_")
+    }
+
+
+def source_paths(world_data: dict[str, Any]) -> tuple[str, str]:
+    project_dir = world_data.get("_project_dir", "sample_data")
+    return f"{project_dir}/world.json", f"{project_dir}/schedule.json"
 
 
 def document_texts(world_data: dict[str, Any]) -> dict[str, str]:
     public = public_world(world_data)
+    world_doc, schedule_doc = source_paths(world_data)
     world_text = json.dumps(public, indent=2, sort_keys=True) + "\n"
     schedule_text = json.dumps(public.get("activities", []), indent=2, sort_keys=True) + "\n"
-    return {WORLD_DOC: world_text, SCHEDULE_DOC: schedule_text}
+    return {world_doc: world_text, schedule_doc: schedule_text}
 
 
 def publish_documents(world_data: dict[str, Any], root: Path) -> dict[str, str]:
@@ -72,6 +83,7 @@ def build_risk_report(
 ) -> tuple[list[dict[str, Any]], list[Finding]]:
     """Rank schedule risk and attach a quote that exists in the project files."""
     texts = document_texts(world_data)
+    world_doc, schedule_doc = source_paths(world_data)
     schedule = _load_schedule(world_data)
     cpm = schedule.calculate_cpm()
     rows = []
@@ -110,12 +122,12 @@ def build_risk_report(
             "evidence": item.evidence,
         }
         evidence: list[Evidence] = []
-        item_quote = _object_slice(texts[WORLD_DOC], f'"item_id": "{item.item_id}"')
+        item_quote = _object_slice(texts[world_doc], f'"item_id": "{item.item_id}"')
         if item_quote is not None:
-            evidence.append(Evidence(doc=WORLD_DOC, page=0, quote=item_quote))
-        activity_quote = _object_slice(texts[SCHEDULE_DOC], f'"activity_id": "{item.activity_id}"')
+            evidence.append(Evidence(doc=world_doc, page=0, quote=item_quote))
+        activity_quote = _object_slice(texts[schedule_doc], f'"activity_id": "{item.activity_id}"')
         if activity_quote is not None:
-            evidence.append(Evidence(doc=SCHEDULE_DOC, page=0, quote=activity_quote))
+            evidence.append(Evidence(doc=schedule_doc, page=0, quote=activity_quote))
         reply = reply_quotes.get(item.item_id)
         if reply:
             evidence.append(
@@ -125,8 +137,15 @@ def build_risk_report(
                     quote=reply,
                 )
             )
+            confidence = 1.0
+            basis = "The vendor reply states the date."
+        else:
+            confidence = INFERRED_CONFIDENCE
+            basis = "No vendor date is on file. Slip is inferred from the due date and the current day."
         verified = item_quote is not None and activity_quote is not None
         record["source_verified"] = verified
+        record["confidence"] = confidence if verified else 0.0
+        record["basis"] = basis
         payload.append(record)
         if not verified:
             continue
@@ -136,10 +155,10 @@ def build_risk_report(
                 claim=(
                     f"{item.item_id} ({item.vendor}) is {item.risk_classification} risk: "
                     f"slip {item.expected_slip}d against {item.available_float}d float "
-                    f"on {item.activity_id}. {item.reason}"
+                    f"on {item.activity_id}. {item.reason} {basis}"
                 ),
                 evidence=evidence,
-                confidence=1.0,
+                confidence=confidence,
                 verified=True,
             )
         )

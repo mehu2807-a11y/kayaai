@@ -26,7 +26,7 @@ class TestMCPServer:
 
         from engine.server import start_job, get_state, get_log
 
-        result = start_job("Test job for procurement")
+        result = start_job("Chase late submittals for the project")
 
         assert "result" in result
         assert "job_id" in result["result"]
@@ -62,7 +62,7 @@ class TestMCPServer:
 
         from engine.server import start_job, advance_clock, get_log
 
-        start = start_job("Test")
+        start = start_job("Chase late submittals")
         job_id = start["result"]["job_id"]
 
         # Advance to day 20 (past 7-day lateness threshold)
@@ -92,11 +92,11 @@ class TestMCPServer:
 
         from engine.server import start_job, advance_clock, get_state, get_log
 
-        result = start_job("Test")
+        result = start_job("Chase late submittals")
         job_id = result["result"]["job_id"]
 
         # Check envelope structure for all tools
-        for result in [start_job("Another"), get_state(job_id), get_log(job_id), advance_clock(job_id, 1)]:
+        for result in [start_job("Chase late purchase orders"), get_state(job_id), get_log(job_id), advance_clock(job_id, 1)]:
             assert "schema_version" in result
             assert "result" in result
             assert "findings" in result
@@ -121,7 +121,7 @@ class TestMCPServer:
 
         from engine.server import start_job, advance_clock
 
-        start = start_job("Test")
+        start = start_job("Chase late submittals")
         job_id = start["result"]["job_id"]
 
         # Advance - should create approval requests but NOT execute
@@ -144,8 +144,8 @@ class TestMCPServer:
 
         from engine.server import start_job
 
-        result1 = start_job("Job 1")
-        result2 = start_job("Job 2")
+        result1 = start_job("Chase late submittals, first package")
+        result2 = start_job("Chase late submittals, second package")
 
         assert result1["result"]["job_id"] == "job-000001"
         assert result2["result"]["job_id"] == "job-000002"

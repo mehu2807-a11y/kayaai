@@ -2,11 +2,12 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
-COPY pyproject.toml .
+COPY pyproject.toml README.md ./
+COPY engine/ engine/
+COPY data_gen/ data_gen/
+COPY chaos/ chaos/
 RUN pip install --no-cache-dir -e .
-
-COPY data_gen/mock_mail.py /app/mock_mail.py
 
 EXPOSE 8025
 
-CMD ["python", "-m", "mock_mail"]
+CMD ["python", "-m", "data_gen.mock_mail"]

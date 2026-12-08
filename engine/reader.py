@@ -364,7 +364,6 @@ class RealLLMClient(LLMClient):
     def classify_reply(self, reply_text: str, context: dict) -> ClassifiedReply:
         self.last_error = None
         started = time.perf_counter()
-        client = self._get_client()
 
         system_prompt = (
             "You are a vendor reply classifier for construction procurement. "
@@ -375,6 +374,7 @@ class RealLLMClient(LLMClient):
         user_prompt = f"Vendor reply: {json.dumps(reply_text)}\nItem context: {json.dumps(context)}"
 
         try:
+            client = self._get_client()
             response = client.messages.create(
                 model=self.classify_model,
                 max_tokens=1024,
@@ -406,7 +406,6 @@ class RealLLMClient(LLMClient):
     def draft_email(self, item_context: dict, template: str = "chase") -> DraftEmail:
         self.last_error = None
         started = time.perf_counter()
-        client = self._get_client()
 
         system_prompt = (
             "You are a procurement expediter writing concise follow-up emails. "
@@ -415,6 +414,7 @@ class RealLLMClient(LLMClient):
         user_prompt = f"Item context: {json.dumps(item_context)}"
 
         try:
+            client = self._get_client()
             response = client.messages.create(
                 model=self.draft_model,
                 max_tokens=1024,

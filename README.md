@@ -3,8 +3,7 @@
 Durable construction procurement & schedule-risk agent for **Track 01, Challenge 1.3 (*Work that takes days, not minutes*)** of the Kaya AI Grand Challenge (Students division).
 
 **Team:** Heet Panchal, Mehul Parakh, and Pranav Magarde — IIT Gandhinagar  
-**Repository:** https://github.com/mehu2807-a11y/kayaai  
-**Presentation:** [`deck/Unattended_Week_showcase.pptx`](deck/Unattended_Week_showcase.pptx) (7-slide showcase)
+**Repository:** https://github.com/mehu2807-a11y/kayaai
 
 ## Supported Jobs & Capabilities
 
@@ -43,7 +42,6 @@ sample_projects/    Held-out fixtures: unseen (seed 99), commercial_tower (seed 
 scripts/            Out-of-sample evaluation, feature ablation, tuning & real-dataset benchmarks
 chaos/              Subprocess crash-recovery, transient tool failure & replay verification
 tests/              170 unit, integration, security, FastMCP & HTTP mail tests
-deck/               Presentation decks (Unattended_Week_showcase.pptx, Unattended_Week_pitch_deck.pptx)
 demo.py             15-day end-to-end walkthrough with approval, replay check & restart recovery
 ```
 

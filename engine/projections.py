@@ -18,15 +18,12 @@ from engine.events import Event, EventStore, compute_checksum, deterministic_jso
 @dataclass
 class ProjectionState:
     """Base class for projection state."""
+
     version: int = 0
 
 
 class Projection(ABC):
-    """
-    Abstract base class for projections.
-
-    A projection is a deterministic function from event history to state.
-    """
+    """Abstract base class for projections."""
 
     def __init__(self, name: str, job_id: str, event_store: EventStore):
         self.name = name
@@ -38,22 +35,18 @@ class Projection(ABC):
     @abstractmethod
     def initial_state(self) -> ProjectionState:
         """Return the initial state before any events."""
-        pass
 
     @abstractmethod
     def apply_event(self, state: ProjectionState, event: Event) -> ProjectionState:
         """Apply a single event to the state. Returns new state."""
-        pass
 
     def rebuild(self) -> ProjectionState:
         """Rebuild projection by replaying all events."""
         state = self.initial_state()
         events = self.event_store.get_all_events(self.job_id)
-
         for event in events:
-            state = self.apply_event(state, event)
+            self._apply_event_inplace(state, event)
             self._last_seq = event.seq
-
         self._state = state
         return state
 
@@ -61,26 +54,33 @@ class Projection(ABC):
         """Rebuild incrementally from last known position."""
         if self._state is None:
             return self.rebuild()
-
-        state = self._state
         events = self.event_store.get_events(self.job_id, after_seq=self._last_seq)
-
+        if not events:
+            return self._state
+        state = self._clone_state(self._state)
         for event in events:
-            state = self.apply_event(state, event)
+            self._apply_event_inplace(state, event)
             self._last_seq = event.seq
-
         self._state = state
         return state
 
+    def _clone_state(self, state: ProjectionState) -> ProjectionState:
+        """Shallow-clone state containers before applying incremental updates."""
+        return state
+
+    def _apply_event_inplace(self, state: ProjectionState, event: Event) -> None:
+        """Mutate state in place (override for zero-copy rebuilds)."""
+        new_state = self.apply_event(state, event)
+        if new_state is not state:
+            self._state = new_state
+
     @property
     def state(self) -> ProjectionState:
-        """Get current state, rebuilding if needed."""
         if self._state is None:
             return self.rebuild()
         return self._state
 
     def compute_checksum(self) -> str:
-        """Compute checksum of current state."""
         state_dict = self._state_to_dict(self.state)
         serialized = deterministic_json_dumps(state_dict)
         return compute_checksum(serialized)
@@ -88,10 +88,8 @@ class Projection(ABC):
     @abstractmethod
     def _state_to_dict(self, state: ProjectionState) -> dict[str, Any]:
         """Convert state to dictionary for serialization."""
-        pass
 
     def verify_checksum(self) -> bool:
-        """Verify stored checksum matches computed checksum."""
         stored = self.event_store.get_projection_checksum(self.name, self.job_id)
         if stored is None:
             return False
@@ -99,21 +97,13 @@ class Projection(ABC):
         return stored == computed
 
     def save_checksum(self) -> str:
-        """Compute and save checksum for current state."""
         checksum = self.compute_checksum()
         self.event_store.save_projection_checksum(self.name, self.job_id, checksum)
         return checksum
 
     def verify_and_rebuild_if_needed(self) -> bool:
-        """
-        Verify checksum and rebuild if mismatch.
-
-        Returns True if rebuild was performed.
-        """
         if self.verify_checksum():
             return False
-
-        # Checksum mismatch - rebuild from event log
         self.rebuild()
         self.save_checksum()
         return True
@@ -122,11 +112,15 @@ class Projection(ABC):
 @dataclass
 class JobProjectionState(ProjectionState):
     """State of a single job."""
+
     job_id: str = ""
     job_text: str = ""
-    status: str = "pending"  # pending, running, completed, failed
+    job_type: str = "expedite_procurement"
+    status: str = "pending"
     items: dict[str, dict[str, Any]] = field(default_factory=dict)
     schedule: dict[str, Any] = field(default_factory=dict)
+    escalations: list[dict[str, Any]] = field(default_factory=list)
+    security_taint: dict[str, Any] = field(default_factory=dict)
     current_day: int = 0
     created_at: int = 0
 
@@ -134,16 +128,43 @@ class JobProjectionState(ProjectionState):
 class JobProjection(Projection):
     """Projection of a single job's state."""
 
+    def __init__(self, name: str, job_id: str, event_store: EventStore):
+        super().__init__(name, job_id, event_store)
+        self._commitment_ts: dict[str, int] = {}
+
     def initial_state(self) -> JobProjectionState:
+        self._commitment_ts.clear()
         return JobProjectionState(job_id=self.job_id)
 
+    def _clone_state(self, state: ProjectionState) -> JobProjectionState:
+        assert isinstance(state, JobProjectionState)
+        return JobProjectionState(
+            version=state.version,
+            job_id=state.job_id,
+            job_text=state.job_text,
+            job_type=state.job_type,
+            status=state.status,
+            items={k: dict(v) for k, v in state.items.items()},
+            schedule=dict(state.schedule),
+            escalations=list(state.escalations),
+            security_taint=dict(state.security_taint),
+            current_day=state.current_day,
+            created_at=state.created_at,
+        )
+
     def apply_event(self, state: ProjectionState, event: Event) -> JobProjectionState:
-        state = JobProjectionState(**{k: getattr(state, k) for k in state.__dataclass_fields__})
+        next_state = self._clone_state(state)
+        self._apply_event_inplace(next_state, event)
+        return next_state
+
+    def _apply_event_inplace(self, state: ProjectionState, event: Event) -> None:
+        assert isinstance(state, JobProjectionState)
         state.version += 1
 
         if event.type == "job_created":
             payload = json.loads(event.payload_json)
             state.job_text = payload.get("job_text", "")
+            state.job_type = payload.get("job_type", "expedite_procurement")
             state.status = "created"
             state.created_at = event.ts_sim
 
@@ -158,12 +179,11 @@ class JobProjection(Projection):
 
         elif event.type == "clock_advanced":
             payload = json.loads(event.payload_json)
-            days = payload.get("days", 0)
-            state.current_day += days
+            state.current_day += int(payload.get("days", 0))
 
         elif event.type == "clock_set":
             payload = json.loads(event.payload_json)
-            state.current_day = payload.get("day", 0)
+            state.current_day = int(payload.get("day", 0))
 
         elif event.type == "item_added":
             payload = json.loads(event.payload_json)
@@ -179,6 +199,7 @@ class JobProjection(Projection):
                     "due_day": payload.get("due_day"),
                     "status": "pending",
                     "chase_count": 0,
+                    "unanswered_chases": 0,
                     "last_chase_day": None,
                     "last_reply_day": None,
                     "current_committed_day": None,
@@ -195,34 +216,63 @@ class JobProjection(Projection):
             payload = json.loads(event.payload_json)
             item_id = payload.get("item_id")
             if item_id and item_id in state.items:
-                state.items[item_id]["chase_count"] = state.items[item_id].get("chase_count", 0) + 1
-                state.items[item_id]["last_chase_day"] = event.ts_sim // 24
+                item = state.items[item_id]
+                item["chase_count"] = item.get("chase_count", 0) + 1
+                item["unanswered_chases"] = item.get("unanswered_chases", 0) + 1
+                item["last_chase_day"] = event.ts_sim // 24
 
         elif event.type == "vendor_reply_received":
             payload = json.loads(event.payload_json)
             item_id = payload.get("item_id")
             if item_id and item_id in state.items:
+                item = state.items[item_id]
                 reply_day = event.ts_sim // 24
-                current_reply_day = state.items[item_id].get("last_reply_day")
-                # Keep the latest reply day
+                current_reply_day = item.get("last_reply_day")
                 if current_reply_day is None or reply_day > current_reply_day:
-                    state.items[item_id]["last_reply_day"] = reply_day
+                    item["last_reply_day"] = reply_day
+                verification = payload.get("verification")
+                if verification is None or verification.get("verified", True):
+                    item["unanswered_chases"] = 0
 
         elif event.type == "commitment_changed":
             payload = json.loads(event.payload_json)
             item_id = payload.get("item_id")
             if item_id and item_id in state.items:
-                state.items[item_id]["current_committed_day"] = payload.get("committed_day")
+                prev_ts = self._commitment_ts.get(item_id, -1)
+                if event.ts_sim >= prev_ts:
+                    state.items[item_id]["current_committed_day"] = payload.get("committed_day")
+                    self._commitment_ts[item_id] = event.ts_sim
 
-        return state
+        elif event.type == "escalation_created":
+            payload = json.loads(event.payload_json)
+            state.escalations.append(
+                {
+                    "item_id": payload.get("item_id"),
+                    "reason": payload.get("reason"),
+                    "day": event.ts_sim // 24,
+                }
+            )
 
-    def _state_to_dict(self, state: JobProjectionState) -> dict[str, Any]:
+        elif event.type == "risk_scores_updated":
+            payload = json.loads(event.payload_json)
+            for iid, rscore in (payload.get("scores") or {}).items():
+                if iid in state.items:
+                    state.items[iid]["risk_score"] = rscore
+
+        elif event.type == "security_taint_updated":
+            state.security_taint = json.loads(event.payload_json)
+
+    def _state_to_dict(self, state: ProjectionState) -> dict[str, Any]:
+        assert isinstance(state, JobProjectionState)
         return {
             "job_id": state.job_id,
             "job_text": state.job_text,
+            "job_type": state.job_type,
             "status": state.status,
             "items": state.items,
             "schedule": state.schedule,
+            "escalations": state.escalations,
+            "security_taint": state.security_taint,
             "current_day": state.current_day,
             "created_at": state.created_at,
             "version": state.version,
@@ -232,6 +282,7 @@ class JobProjection(Projection):
 @dataclass
 class OutboxProjectionState(ProjectionState):
     """State of outbox actions."""
+
     pending_intents: dict[str, dict[str, Any]] = field(default_factory=dict)
     completed_actions: dict[str, dict[str, Any]] = field(default_factory=dict)
     failed_actions: dict[str, dict[str, Any]] = field(default_factory=dict)
@@ -243,8 +294,22 @@ class OutboxProjection(Projection):
     def initial_state(self) -> OutboxProjectionState:
         return OutboxProjectionState()
 
+    def _clone_state(self, state: ProjectionState) -> OutboxProjectionState:
+        assert isinstance(state, OutboxProjectionState)
+        return OutboxProjectionState(
+            version=state.version,
+            pending_intents={k: dict(v) for k, v in state.pending_intents.items()},
+            completed_actions={k: dict(v) for k, v in state.completed_actions.items()},
+            failed_actions={k: dict(v) for k, v in state.failed_actions.items()},
+        )
+
     def apply_event(self, state: ProjectionState, event: Event) -> OutboxProjectionState:
-        state = OutboxProjectionState(**{k: getattr(state, k) for k in state.__dataclass_fields__})
+        next_state = self._clone_state(state)
+        self._apply_event_inplace(next_state, event)
+        return next_state
+
+    def _apply_event_inplace(self, state: ProjectionState, event: Event) -> None:
+        assert isinstance(state, OutboxProjectionState)
         state.version += 1
 
         if event.type == "outbox_intent":
@@ -261,8 +326,7 @@ class OutboxProjection(Projection):
         elif event.type == "outbox_result":
             payload = json.loads(event.payload_json)
             idem_key = payload.get("idem_key")
-            if idem_key in state.pending_intents:
-                del state.pending_intents[idem_key]
+            state.pending_intents.pop(idem_key, None)
             if payload.get("success"):
                 state.completed_actions[idem_key] = {
                     "idem_key": idem_key,
@@ -278,9 +342,8 @@ class OutboxProjection(Projection):
                     "ts_sim": event.ts_sim,
                 }
 
-        return state
-
-    def _state_to_dict(self, state: OutboxProjectionState) -> dict[str, Any]:
+    def _state_to_dict(self, state: ProjectionState) -> dict[str, Any]:
+        assert isinstance(state, OutboxProjectionState)
         return {
             "pending_intents": state.pending_intents,
             "completed_actions": state.completed_actions,

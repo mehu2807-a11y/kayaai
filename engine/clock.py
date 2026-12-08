@@ -88,10 +88,8 @@ class SimulatedClock:
 
     def advance(self, days: int = 0, hours: int = 0) -> ClockState:
         """Advance the clock and record the event."""
-        if self._state is None:
-            self.rebuild()
-
-        new_state = self._state.advance_days(days).advance_hours(hours)
+        state = self.current_state
+        new_state = state.advance_days(days).advance_hours(hours)
 
         # Record clock advancement event
         import json
@@ -108,6 +106,34 @@ class SimulatedClock:
 
         self._state = new_state
         return new_state
+
+    def advance_daily_ticks(self, days: int) -> ClockState:
+        """Advance the clock by ``days`` separate daily events in one batch transaction."""
+        if days <= 0:
+            return self.current_state
+        if days == 1:
+            return self.advance(days=1)
+
+        import json
+
+        payload_json = json.dumps({"days": 1, "hours": 0}, sort_keys=True)
+        events: list[Event] = []
+        state = self.current_state
+        for _ in range(days):
+            state = state.advance_days(1)
+            events.append(
+                Event(
+                    seq=0,
+                    ts_sim=state.ts_sim,
+                    job_id=self.job_id,
+                    type="clock_advanced",
+                    payload_json=payload_json,
+                    idem_key=None,
+                )
+            )
+        self.event_store.append_batch(events)
+        self._state = state
+        return state
 
     def set_time(self, day: int, hour: int = 0) -> ClockState:
         """Set the clock to a specific time (for initialization)."""

@@ -7,7 +7,6 @@ Reads from environment variables and .env file.
 from __future__ import annotations
 
 from functools import lru_cache
-from pathlib import Path
 from typing import Optional
 
 from pydantic import Field
@@ -62,6 +61,26 @@ class Settings(BaseSettings):
         default=True,
         description="Use the deterministic reply classifier. Set false only with API_KEY.",
     )
+    is_server_runtime: bool = Field(
+        default=False,
+        description="True when launched as the production MCP server; blocks test auto-approval.",
+    )
+
+    # Policy and risk hyperparameters
+    lateness_threshold_days: int = Field(default=7, description="Minimum days late (> threshold) before PO chase")
+    submittal_lateness_threshold_days: int = Field(default=7, description="Minimum days late (> threshold) before submittal chase")
+    chase_cooldown_days: int = Field(default=3, description="Minimum simulated days between consecutive chases")
+    max_unanswered_chases: int = Field(default=2, description="Unanswered chases before human escalation")
+    inferred_confidence: float = Field(default=0.6, ge=0.0, le=1.0, description="Confidence when slip is inferred without vendor date")
+    injection_seen_threshold: float = Field(default=0.55, ge=0.0, le=1.0, description="Injection detector score threshold (tuned 1.0 F1)")
+    max_input_chars: int = Field(default=65536, ge=256, description="Max character scan length before flagging truncation")
+
+    # Audit, policy, and caller auth
+    audit_hmac_key: Optional[str] = Field(default=None, description="HMAC key for tamper-evident audit chains")
+    policy_dir: str = Field(default="./policies", description="Directory for declarative YAML policy bundles")
+    mock_mail_mode: str = Field(default="sqlite", description="Mock mail transport: sqlite or http")
+    enable_auth: bool = Field(default=False, description="Enable caller bearer/JWT authentication")
+    auth_tokens_json: Optional[str] = Field(default=None, description="Optional JSON map of agent_id -> bearer token")
 
     @property
     def database_url(self) -> str:

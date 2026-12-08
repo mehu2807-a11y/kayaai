@@ -7,11 +7,15 @@ supporting quote exists as a substring of the normalized source text.
 
 from __future__ import annotations
 
+import functools
 import re
 from dataclasses import dataclass
-from typing import Optional
+from typing import TYPE_CHECKING, Optional
 
 from pydantic import BaseModel, Field
+
+if TYPE_CHECKING:
+    from engine.envelope import Finding
 
 
 class QuoteVerificationResult(BaseModel):
@@ -50,8 +54,9 @@ def normalize_quote(quote: str, rules: NormalizationRules = DEFAULT_RULES) -> st
     return rules.apply(quote)
 
 
+@functools.lru_cache(maxsize=64)
 def normalize_source(source: str, rules: NormalizationRules = DEFAULT_RULES) -> str:
-    """Normalize source text for verification."""
+    """Normalize source text for verification (cached per immutable source)."""
     return rules.apply(source)
 
 
@@ -127,13 +132,18 @@ def verify_finding_quote(
             failure_reason="No evidence provided"
         )
 
-    # Verify primary evidence (first piece)
-    primary = finding.evidence[0]
-    source_text = source_texts.get(primary.doc, "")
+    # Verify ALL evidence pieces against source_texts
+    first_result: Optional[QuoteVerificationResult] = None
+    all_verified = True
+    for piece in finding.evidence:
+        source_text = source_texts.get(piece.doc, "")
+        res = verify_quote(piece.quote, source_text)
+        if first_result is None:
+            first_result = res
+        if not res.verified:
+            all_verified = False
+            first_result = res
 
-    result = verify_quote(primary.quote, source_text)
-
-    # Update finding verification status
-    updated = finding.model_copy(update={"verified": result.verified})
-
-    return updated, result
+    assert first_result is not None
+    updated = finding.model_copy(update={"verified": all_verified})
+    return updated, first_result

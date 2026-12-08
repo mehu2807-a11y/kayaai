@@ -44,7 +44,10 @@ ENV/
 *.db-journal
 *.sqlite
 *.sqlite3
-data/
+data/*
+!data/public_benchmarks/
+data/public_benchmarks/*
+!data/public_benchmarks/SOURCES.md
 
 # Sealed scoring file. The agent must not ship this.
 sample_data/ground_truth.json

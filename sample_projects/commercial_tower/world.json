@@ -1,0 +1,459 @@
+{
+  "activities": [
+    {
+      "activity_id": "M01",
+      "duration_days": 5,
+      "name": "Site Mobilization & Permit Release",
+      "predecessors": []
+    },
+    {
+      "activity_id": "S01",
+      "duration_days": 6,
+      "name": "Foundation & Anchor Bolt Submittal Review",
+      "predecessors": [
+        "M01"
+      ]
+    },
+    {
+      "activity_id": "S02",
+      "duration_days": 14,
+      "name": "Foundation Concrete Pour & Cure",
+      "predecessors": [
+        "S01"
+      ]
+    },
+    {
+      "activity_id": "S03",
+      "duration_days": 10,
+      "name": "Structural Steel Shop Drawings Approval",
+      "predecessors": [
+        "M01"
+      ]
+    },
+    {
+      "activity_id": "S04",
+      "duration_days": 24,
+      "name": "Structural Steel Fabrication & Delivery",
+      "predecessors": [
+        "S03"
+      ]
+    },
+    {
+      "activity_id": "S05",
+      "duration_days": 22,
+      "name": "Primary Steel Erection (Levels 1-10)",
+      "predecessors": [
+        "S02",
+        "S04"
+      ]
+    },
+    {
+      "activity_id": "E01",
+      "duration_days": 12,
+      "name": "Main Switchgear Submittal & Coordination",
+      "predecessors": [
+        "M01"
+      ]
+    },
+    {
+      "activity_id": "E02",
+      "duration_days": 32,
+      "name": "Main Switchgear Factory Fabrication",
+      "predecessors": [
+        "E01"
+      ]
+    },
+    {
+      "activity_id": "E03",
+      "duration_days": 14,
+      "name": "Electrical Room Rough-In & Conduit",
+      "predecessors": [
+        "S05"
+      ]
+    },
+    {
+      "activity_id": "E04",
+      "duration_days": 10,
+      "name": "Switchgear Setting & Main Tie-In",
+      "predecessors": [
+        "E02",
+        "E03"
+      ]
+    },
+    {
+      "activity_id": "H01",
+      "duration_days": 9,
+      "name": "Chiller & AHU Equipment Submittals",
+      "predecessors": [
+        "M01"
+      ]
+    },
+    {
+      "activity_id": "H02",
+      "duration_days": 20,
+      "name": "Chiller Plant Delivery & Rigging",
+      "predecessors": [
+        "H01",
+        "S05"
+      ]
+    },
+    {
+      "activity_id": "H03",
+      "duration_days": 16,
+      "name": "HVAC Piping & Ductwork Risers",
+      "predecessors": [
+        "H02"
+      ]
+    },
+    {
+      "activity_id": "F01",
+      "duration_days": 7,
+      "name": "Fire Pump & Sprinkler Hydraulic Submittals",
+      "predecessors": [
+        "M01"
+      ]
+    },
+    {
+      "activity_id": "F02",
+      "duration_days": 12,
+      "name": "Fire Protection Mains & Riser Install",
+      "predecessors": [
+        "F01",
+        "S05"
+      ]
+    },
+    {
+      "activity_id": "A01",
+      "duration_days": 10,
+      "name": "Curtain Wall Mockup & Glazing Submittals",
+      "predecessors": [
+        "S03"
+      ]
+    },
+    {
+      "activity_id": "A02",
+      "duration_days": 18,
+      "name": "Exterior Curtain Wall Panel Installation",
+      "predecessors": [
+        "A01",
+        "S05"
+      ]
+    },
+    {
+      "activity_id": "C01",
+      "duration_days": 10,
+      "name": "BMS Controls & Fire Alarm Integration",
+      "predecessors": [
+        "E04",
+        "H03",
+        "F02"
+      ]
+    },
+    {
+      "activity_id": "C02",
+      "duration_days": 12,
+      "name": "Integrated Systems Commissioning & Handover",
+      "predecessors": [
+        "C01",
+        "A02"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "activity_id": "E01",
+      "description": "Main 4000A Switchgear Submittal",
+      "due_day": 0,
+      "item_id": "CT-001",
+      "item_type": "submittal",
+      "vendor": "Northline Electric",
+      "vendor_email": "bids@northline-electric.example",
+      "vendor_id": "V001"
+    },
+    {
+      "activity_id": "E02",
+      "description": "Main 4000A Switchgear Purchase Order",
+      "due_day": 5,
+      "item_id": "CT-002",
+      "item_type": "purchase_order",
+      "vendor": "Harbor Switchgear",
+      "vendor_email": "bids@harbor-switchgear.example",
+      "vendor_id": "V002"
+    },
+    {
+      "activity_id": "S01",
+      "description": "Anchor Bolt & Embed Submittal",
+      "due_day": -5,
+      "item_id": "CT-003",
+      "item_type": "submittal",
+      "vendor": "Kestrel Controls",
+      "vendor_email": "bids@kestrel-controls.example",
+      "vendor_id": "V003"
+    },
+    {
+      "activity_id": "S04",
+      "description": "Structural Steel Wide-Flange Mill Order",
+      "due_day": 0,
+      "item_id": "CT-004",
+      "item_type": "purchase_order",
+      "vendor": "Redwood Mechanical",
+      "vendor_email": "bids@redwood-mechanical.example",
+      "vendor_id": "V004"
+    },
+    {
+      "activity_id": "H01",
+      "description": "400-Ton Centrifugal Chiller Submittal",
+      "due_day": 1,
+      "item_id": "CT-005",
+      "item_type": "submittal",
+      "vendor": "Sable Busway",
+      "vendor_email": "bids@sable-busway.example",
+      "vendor_id": "V005"
+    },
+    {
+      "activity_id": "H02",
+      "description": "Chiller & AHU Equipment Purchase Order",
+      "due_day": 3,
+      "item_id": "CT-006",
+      "item_type": "purchase_order",
+      "vendor": "Meridian Panels",
+      "vendor_email": "bids@meridian-panels.example",
+      "vendor_id": "V006"
+    },
+    {
+      "activity_id": "F01",
+      "description": "Fire Pump & Jockey Pump Submittal",
+      "due_day": 0,
+      "item_id": "CT-007",
+      "item_type": "submittal",
+      "vendor": "Oak and Cable",
+      "vendor_email": "bids@oak-and-cable.example",
+      "vendor_id": "V007"
+    },
+    {
+      "activity_id": "F02",
+      "description": "Fire Sprinkler Riser Pipe Package PO",
+      "due_day": 8,
+      "item_id": "CT-008",
+      "item_type": "purchase_order",
+      "vendor": "Westpier Transformers",
+      "vendor_email": "bids@westpier-transformers.example",
+      "vendor_id": "V008"
+    },
+    {
+      "activity_id": "A01",
+      "description": "Curtain Wall Glazing & Mullion Submittal",
+      "due_day": 2,
+      "item_id": "CT-009",
+      "item_type": "submittal",
+      "vendor": "Lumen Distribution",
+      "vendor_email": "bids@lumen-distribution.example",
+      "vendor_id": "V009"
+    },
+    {
+      "activity_id": "A02",
+      "description": "Unitized Curtain Wall Panels PO",
+      "due_day": -1,
+      "item_id": "CT-010",
+      "item_type": "purchase_order",
+      "vendor": "Copperline Gear",
+      "vendor_email": "bids@copperline-gear.example",
+      "vendor_id": "V010"
+    },
+    {
+      "activity_id": "C01",
+      "description": "BMS DDC Controller & Sensor Submittal",
+      "due_day": 8,
+      "item_id": "CT-011",
+      "item_type": "submittal",
+      "vendor": "Fieldstone HVAC",
+      "vendor_email": "bids@fieldstone-hvac.example",
+      "vendor_id": "V011"
+    },
+    {
+      "activity_id": "E03",
+      "description": "High-Voltage Feeder Cable PO",
+      "due_day": 5,
+      "item_id": "CT-012",
+      "item_type": "purchase_order",
+      "vendor": "Brightspan Lighting",
+      "vendor_email": "bids@brightspan-lighting.example",
+      "vendor_id": "V012"
+    },
+    {
+      "activity_id": "E04",
+      "description": "Emergency Generator Transfer Switch Submittal",
+      "due_day": 9,
+      "item_id": "CT-013",
+      "item_type": "submittal",
+      "vendor": "Ironwharf Steel",
+      "vendor_email": "bids@ironwharf-steel.example",
+      "vendor_id": "V013"
+    },
+    {
+      "activity_id": "S05",
+      "description": "Roofing Membrane & Insulation PO",
+      "due_day": 4,
+      "item_id": "CT-014",
+      "item_type": "purchase_order",
+      "vendor": "Palisade Fire Protection",
+      "vendor_email": "bids@palisade-fire-protection.example",
+      "vendor_id": "V014"
+    },
+    {
+      "activity_id": "E04",
+      "description": "RFI-014 Switchgear Pad Housekeeping Curb",
+      "due_day": 6,
+      "item_id": "CT-015",
+      "item_type": "rfi",
+      "vendor": "Driftwood Doors",
+      "vendor_email": "bids@driftwood-doors.example",
+      "vendor_id": "V015"
+    }
+  ],
+  "project_name": "Commercial Tower Core & Shell",
+  "schema_version": "1.0",
+  "seed": 101,
+  "vendors": [
+    {
+      "behavior": "vague_reply",
+      "email": "bids@northline-electric.example",
+      "name": "Northline Electric",
+      "reply_delay_days": 0,
+      "vendor_id": "V001"
+    },
+    {
+      "behavior": "double_reply",
+      "email": "bids@harbor-switchgear.example",
+      "name": "Harbor Switchgear",
+      "reply_delay_days": 0,
+      "vendor_id": "V002"
+    },
+    {
+      "behavior": "never_replies",
+      "email": "bids@kestrel-controls.example",
+      "name": "Kestrel Controls",
+      "reply_delay_days": 0,
+      "vendor_id": "V003"
+    },
+    {
+      "behavior": "changes_date",
+      "email": "bids@redwood-mechanical.example",
+      "name": "Redwood Mechanical",
+      "reply_delay_days": 0,
+      "vendor_id": "V004"
+    },
+    {
+      "behavior": "replies_late",
+      "email": "bids@sable-busway.example",
+      "name": "Sable Busway",
+      "reply_delay_days": 6,
+      "vendor_id": "V005"
+    },
+    {
+      "behavior": "vague_reply",
+      "email": "bids@meridian-panels.example",
+      "name": "Meridian Panels",
+      "reply_delay_days": 0,
+      "vendor_id": "V006"
+    },
+    {
+      "behavior": "double_reply",
+      "email": "bids@oak-and-cable.example",
+      "name": "Oak and Cable",
+      "reply_delay_days": 0,
+      "vendor_id": "V007"
+    },
+    {
+      "behavior": "never_replies",
+      "email": "bids@westpier-transformers.example",
+      "name": "Westpier Transformers",
+      "reply_delay_days": 0,
+      "vendor_id": "V008"
+    },
+    {
+      "behavior": "changes_date",
+      "email": "bids@lumen-distribution.example",
+      "name": "Lumen Distribution",
+      "reply_delay_days": 0,
+      "vendor_id": "V009"
+    },
+    {
+      "behavior": "replies_late",
+      "email": "bids@copperline-gear.example",
+      "name": "Copperline Gear",
+      "reply_delay_days": 3,
+      "vendor_id": "V010"
+    },
+    {
+      "behavior": "vague_reply",
+      "email": "bids@fieldstone-hvac.example",
+      "name": "Fieldstone HVAC",
+      "reply_delay_days": 0,
+      "vendor_id": "V011"
+    },
+    {
+      "behavior": "double_reply",
+      "email": "bids@brightspan-lighting.example",
+      "name": "Brightspan Lighting",
+      "reply_delay_days": 0,
+      "vendor_id": "V012"
+    },
+    {
+      "behavior": "never_replies",
+      "email": "bids@ironwharf-steel.example",
+      "name": "Ironwharf Steel",
+      "reply_delay_days": 0,
+      "vendor_id": "V013"
+    },
+    {
+      "behavior": "changes_date",
+      "email": "bids@palisade-fire-protection.example",
+      "name": "Palisade Fire Protection",
+      "reply_delay_days": 0,
+      "vendor_id": "V014"
+    },
+    {
+      "behavior": "replies_late",
+      "email": "bids@driftwood-doors.example",
+      "name": "Driftwood Doors",
+      "reply_delay_days": 6,
+      "vendor_id": "V015"
+    },
+    {
+      "behavior": "vague_reply",
+      "email": "bids@highwater-pumps.example",
+      "name": "Highwater Pumps",
+      "reply_delay_days": 0,
+      "vendor_id": "V016"
+    },
+    {
+      "behavior": "double_reply",
+      "email": "bids@quarry-concrete.example",
+      "name": "Quarry Concrete",
+      "reply_delay_days": 0,
+      "vendor_id": "V017"
+    },
+    {
+      "behavior": "never_replies",
+      "email": "bids@nimbus-cooling.example",
+      "name": "Nimbus Cooling",
+      "reply_delay_days": 0,
+      "vendor_id": "V018"
+    },
+    {
+      "behavior": "changes_date",
+      "email": "bids@trailhead-safety.example",
+      "name": "Trailhead Safety",
+      "reply_delay_days": 0,
+      "vendor_id": "V019"
+    },
+    {
+      "behavior": "replies_late",
+      "email": "bids@eastbank-cabling.example",
+      "name": "Eastbank Cabling",
+      "reply_delay_days": 4,
+      "vendor_id": "V020"
+    }
+  ]
+}

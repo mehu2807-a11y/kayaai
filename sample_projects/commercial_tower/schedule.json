@@ -1,0 +1,160 @@
+[
+  {
+    "activity_id": "M01",
+    "duration_days": 5,
+    "name": "Site Mobilization & Permit Release",
+    "predecessors": []
+  },
+  {
+    "activity_id": "S01",
+    "duration_days": 6,
+    "name": "Foundation & Anchor Bolt Submittal Review",
+    "predecessors": [
+      "M01"
+    ]
+  },
+  {
+    "activity_id": "S02",
+    "duration_days": 14,
+    "name": "Foundation Concrete Pour & Cure",
+    "predecessors": [
+      "S01"
+    ]
+  },
+  {
+    "activity_id": "S03",
+    "duration_days": 10,
+    "name": "Structural Steel Shop Drawings Approval",
+    "predecessors": [
+      "M01"
+    ]
+  },
+  {
+    "activity_id": "S04",
+    "duration_days": 24,
+    "name": "Structural Steel Fabrication & Delivery",
+    "predecessors": [
+      "S03"
+    ]
+  },
+  {
+    "activity_id": "S05",
+    "duration_days": 22,
+    "name": "Primary Steel Erection (Levels 1-10)",
+    "predecessors": [
+      "S02",
+      "S04"
+    ]
+  },
+  {
+    "activity_id": "E01",
+    "duration_days": 12,
+    "name": "Main Switchgear Submittal & Coordination",
+    "predecessors": [
+      "M01"
+    ]
+  },
+  {
+    "activity_id": "E02",
+    "duration_days": 32,
+    "name": "Main Switchgear Factory Fabrication",
+    "predecessors": [
+      "E01"
+    ]
+  },
+  {
+    "activity_id": "E03",
+    "duration_days": 14,
+    "name": "Electrical Room Rough-In & Conduit",
+    "predecessors": [
+      "S05"
+    ]
+  },
+  {
+    "activity_id": "E04",
+    "duration_days": 10,
+    "name": "Switchgear Setting & Main Tie-In",
+    "predecessors": [
+      "E02",
+      "E03"
+    ]
+  },
+  {
+    "activity_id": "H01",
+    "duration_days": 9,
+    "name": "Chiller & AHU Equipment Submittals",
+    "predecessors": [
+      "M01"
+    ]
+  },
+  {
+    "activity_id": "H02",
+    "duration_days": 20,
+    "name": "Chiller Plant Delivery & Rigging",
+    "predecessors": [
+      "H01",
+      "S05"
+    ]
+  },
+  {
+    "activity_id": "H03",
+    "duration_days": 16,
+    "name": "HVAC Piping & Ductwork Risers",
+    "predecessors": [
+      "H02"
+    ]
+  },
+  {
+    "activity_id": "F01",
+    "duration_days": 7,
+    "name": "Fire Pump & Sprinkler Hydraulic Submittals",
+    "predecessors": [
+      "M01"
+    ]
+  },
+  {
+    "activity_id": "F02",
+    "duration_days": 12,
+    "name": "Fire Protection Mains & Riser Install",
+    "predecessors": [
+      "F01",
+      "S05"
+    ]
+  },
+  {
+    "activity_id": "A01",
+    "duration_days": 10,
+    "name": "Curtain Wall Mockup & Glazing Submittals",
+    "predecessors": [
+      "S03"
+    ]
+  },
+  {
+    "activity_id": "A02",
+    "duration_days": 18,
+    "name": "Exterior Curtain Wall Panel Installation",
+    "predecessors": [
+      "A01",
+      "S05"
+    ]
+  },
+  {
+    "activity_id": "C01",
+    "duration_days": 10,
+    "name": "BMS Controls & Fire Alarm Integration",
+    "predecessors": [
+      "E04",
+      "H03",
+      "F02"
+    ]
+  },
+  {
+    "activity_id": "C02",
+    "duration_days": 12,
+    "name": "Integrated Systems Commissioning & Handover",
+    "predecessors": [
+      "C01",
+      "A02"
+    ]
+  }
+]

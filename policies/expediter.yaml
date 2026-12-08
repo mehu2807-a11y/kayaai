@@ -1,0 +1,20 @@
+# Declarative policy rules for the KayaAI Expediter outbox & approvals.
+max_actions_per_job: 500
+
+actions:
+  send_email:
+    effect: step_up
+    require_approval: true
+    max_body_bytes: 16384
+    allow_domains:
+      - example
+      - example.com
+    deny_recipient_patterns:
+      - '\s'
+    block_secrets_in_body: true
+
+  place_order:
+    effect: step_up
+    require_approval: true
+    max_body_bytes: 16384
+    block_secrets_in_body: true

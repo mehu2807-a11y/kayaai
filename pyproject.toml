@@ -16,9 +16,18 @@ dependencies = [
     "python-dotenv>=1.0.0",
     "structlog>=24.1.0",
     "tenacity>=8.3.0",
+    "pyyaml>=6.0",
+    "pyjwt>=2.10.0",
+    "click>=8.1.0",
 ]
 
+[project.scripts]
+kaya-audit = "engine.audit_cli:main"
+
 [project.optional-dependencies]
+llm = [
+    "anthropic>=0.40.0",
+]
 dev = [
     "ruff>=0.5.0",
     "mypy>=1.10.0",
@@ -27,6 +36,7 @@ dev = [
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]

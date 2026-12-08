@@ -1,0 +1,1751 @@
+{
+  "seed": 1201,
+  "source": "PSPLIB j1201_1.json + GIT-Procurement-Dataset WORKS tenders",
+  "vendors": [
+    {
+      "vendor_id": "V-001",
+      "name": "Tamworth Borough Council",
+      "email": "tender-v-001@public-works.example",
+      "behavior": "replies_late",
+      "reply_delay_days": 2
+    },
+    {
+      "vendor_id": "V-002",
+      "name": "Tamworth Borough Council",
+      "email": "tender-v-002@public-works.example",
+      "behavior": "vague_reply",
+      "reply_delay_days": 3
+    },
+    {
+      "vendor_id": "V-003",
+      "name": "Tamworth Borough Council",
+      "email": "tender-v-003@public-works.example",
+      "behavior": "double_reply",
+      "reply_delay_days": 4
+    },
+    {
+      "vendor_id": "V-004",
+      "name": "Tamworth Borough Council",
+      "email": "tender-v-004@public-works.example",
+      "behavior": "never_replies",
+      "reply_delay_days": 5
+    },
+    {
+      "vendor_id": "V-005",
+      "name": "Tamworth Borough Council",
+      "email": "tender-v-005@public-works.example",
+      "behavior": "changes_date",
+      "reply_delay_days": 2
+    },
+    {
+      "vendor_id": "V-006",
+      "name": "Tamworth Borough Council",
+      "email": "tender-v-006@public-works.example",
+      "behavior": "replies_late",
+      "reply_delay_days": 3
+    },
+    {
+      "vendor_id": "V-007",
+      "name": "Tamworth Borough Council",
+      "email": "tender-v-007@public-works.example",
+      "behavior": "vague_reply",
+      "reply_delay_days": 4
+    },
+    {
+      "vendor_id": "V-008",
+      "name": "Tamworth Borough Council",
+      "email": "tender-v-008@public-works.example",
+      "behavior": "double_reply",
+      "reply_delay_days": 5
+    },
+    {
+      "vendor_id": "V-009",
+      "name": "Tamworth Borough Council",
+      "email": "tender-v-009@public-works.example",
+      "behavior": "never_replies",
+      "reply_delay_days": 2
+    },
+    {
+      "vendor_id": "V-010",
+      "name": "Tamworth Borough Council",
+      "email": "tender-v-010@public-works.example",
+      "behavior": "changes_date",
+      "reply_delay_days": 3
+    },
+    {
+      "vendor_id": "V-011",
+      "name": "Tamworth Borough Council",
+      "email": "tender-v-011@public-works.example",
+      "behavior": "replies_late",
+      "reply_delay_days": 4
+    },
+    {
+      "vendor_id": "V-012",
+      "name": "Tamworth Borough Council",
+      "email": "tender-v-012@public-works.example",
+      "behavior": "vague_reply",
+      "reply_delay_days": 5
+    },
+    {
+      "vendor_id": "V-013",
+      "name": "Selwood Housing Group",
+      "email": "tender-v-013@public-works.example",
+      "behavior": "double_reply",
+      "reply_delay_days": 2
+    },
+    {
+      "vendor_id": "V-014",
+      "name": "Tamworth Borough Council",
+      "email": "tender-v-014@public-works.example",
+      "behavior": "never_replies",
+      "reply_delay_days": 3
+    },
+    {
+      "vendor_id": "V-015",
+      "name": "Selwood Housing Group",
+      "email": "tender-v-015@public-works.example",
+      "behavior": "changes_date",
+      "reply_delay_days": 4
+    }
+  ],
+  "activities": [
+    {
+      "activity_id": "PSP-001",
+      "name": "PSPLIB Task 1",
+      "duration_days": 1,
+      "predecessors": []
+    },
+    {
+      "activity_id": "PSP-002",
+      "name": "PSPLIB Task 2",
+      "duration_days": 6,
+      "predecessors": [
+        "PSP-001"
+      ]
+    },
+    {
+      "activity_id": "PSP-003",
+      "name": "PSPLIB Task 3",
+      "duration_days": 4,
+      "predecessors": [
+        "PSP-001"
+      ]
+    },
+    {
+      "activity_id": "PSP-004",
+      "name": "PSPLIB Task 4",
+      "duration_days": 2,
+      "predecessors": [
+        "PSP-001"
+      ]
+    },
+    {
+      "activity_id": "PSP-005",
+      "name": "PSPLIB Task 5",
+      "duration_days": 2,
+      "predecessors": [
+        "PSP-003"
+      ]
+    },
+    {
+      "activity_id": "PSP-006",
+      "name": "PSPLIB Task 6",
+      "duration_days": 3,
+      "predecessors": [
+        "PSP-003"
+      ]
+    },
+    {
+      "activity_id": "PSP-007",
+      "name": "PSPLIB Task 7",
+      "duration_days": 10,
+      "predecessors": [
+        "PSP-006"
+      ]
+    },
+    {
+      "activity_id": "PSP-008",
+      "name": "PSPLIB Task 8",
+      "duration_days": 2,
+      "predecessors": [
+        "PSP-004"
+      ]
+    },
+    {
+      "activity_id": "PSP-009",
+      "name": "PSPLIB Task 9",
+      "duration_days": 7,
+      "predecessors": [
+        "PSP-004"
+      ]
+    },
+    {
+      "activity_id": "PSP-010",
+      "name": "PSPLIB Task 10",
+      "duration_days": 4,
+      "predecessors": [
+        "PSP-003"
+      ]
+    },
+    {
+      "activity_id": "PSP-011",
+      "name": "PSPLIB Task 11",
+      "duration_days": 6,
+      "predecessors": [
+        "PSP-007"
+      ]
+    },
+    {
+      "activity_id": "PSP-012",
+      "name": "PSPLIB Task 12",
+      "duration_days": 4,
+      "predecessors": [
+        "PSP-002"
+      ]
+    },
+    {
+      "activity_id": "PSP-013",
+      "name": "PSPLIB Task 13",
+      "duration_days": 7,
+      "predecessors": [
+        "PSP-004"
+      ]
+    },
+    {
+      "activity_id": "PSP-014",
+      "name": "PSPLIB Task 14",
+      "duration_days": 4,
+      "predecessors": [
+        "PSP-012"
+      ]
+    },
+    {
+      "activity_id": "PSP-015",
+      "name": "PSPLIB Task 15",
+      "duration_days": 10,
+      "predecessors": [
+        "PSP-008"
+      ]
+    },
+    {
+      "activity_id": "PSP-016",
+      "name": "PSPLIB Task 16",
+      "duration_days": 9,
+      "predecessors": [
+        "PSP-009"
+      ]
+    },
+    {
+      "activity_id": "PSP-017",
+      "name": "PSPLIB Task 17",
+      "duration_days": 1,
+      "predecessors": [
+        "PSP-012"
+      ]
+    },
+    {
+      "activity_id": "PSP-018",
+      "name": "PSPLIB Task 18",
+      "duration_days": 9,
+      "predecessors": [
+        "PSP-011"
+      ]
+    },
+    {
+      "activity_id": "PSP-019",
+      "name": "PSPLIB Task 19",
+      "duration_days": 10,
+      "predecessors": [
+        "PSP-010",
+        "PSP-017"
+      ]
+    },
+    {
+      "activity_id": "PSP-020",
+      "name": "PSPLIB Task 20",
+      "duration_days": 5,
+      "predecessors": [
+        "PSP-012"
+      ]
+    },
+    {
+      "activity_id": "PSP-021",
+      "name": "PSPLIB Task 21",
+      "duration_days": 9,
+      "predecessors": [
+        "PSP-006"
+      ]
+    },
+    {
+      "activity_id": "PSP-022",
+      "name": "PSPLIB Task 22",
+      "duration_days": 8,
+      "predecessors": [
+        "PSP-015"
+      ]
+    },
+    {
+      "activity_id": "PSP-023",
+      "name": "PSPLIB Task 23",
+      "duration_days": 3,
+      "predecessors": [
+        "PSP-008"
+      ]
+    },
+    {
+      "activity_id": "PSP-024",
+      "name": "PSPLIB Task 24",
+      "duration_days": 3,
+      "predecessors": [
+        "PSP-017"
+      ]
+    },
+    {
+      "activity_id": "PSP-025",
+      "name": "PSPLIB Task 25",
+      "duration_days": 7,
+      "predecessors": [
+        "PSP-005",
+        "PSP-024"
+      ]
+    },
+    {
+      "activity_id": "PSP-026",
+      "name": "PSPLIB Task 26",
+      "duration_days": 8,
+      "predecessors": [
+        "PSP-005"
+      ]
+    },
+    {
+      "activity_id": "PSP-027",
+      "name": "PSPLIB Task 27",
+      "duration_days": 10,
+      "predecessors": [
+        "PSP-023"
+      ]
+    },
+    {
+      "activity_id": "PSP-028",
+      "name": "PSPLIB Task 28",
+      "duration_days": 9,
+      "predecessors": [
+        "PSP-016"
+      ]
+    },
+    {
+      "activity_id": "PSP-029",
+      "name": "PSPLIB Task 29",
+      "duration_days": 5,
+      "predecessors": [
+        "PSP-023"
+      ]
+    },
+    {
+      "activity_id": "PSP-030",
+      "name": "PSPLIB Task 30",
+      "duration_days": 2,
+      "predecessors": [
+        "PSP-015"
+      ]
+    },
+    {
+      "activity_id": "PSP-031",
+      "name": "PSPLIB Task 31",
+      "duration_days": 10,
+      "predecessors": [
+        "PSP-029"
+      ]
+    },
+    {
+      "activity_id": "PSP-032",
+      "name": "PSPLIB Task 32",
+      "duration_days": 6,
+      "predecessors": [
+        "PSP-014"
+      ]
+    },
+    {
+      "activity_id": "PSP-033",
+      "name": "PSPLIB Task 33",
+      "duration_days": 9,
+      "predecessors": [
+        "PSP-013",
+        "PSP-018"
+      ]
+    },
+    {
+      "activity_id": "PSP-034",
+      "name": "PSPLIB Task 34",
+      "duration_days": 10,
+      "predecessors": [
+        "PSP-014"
+      ]
+    },
+    {
+      "activity_id": "PSP-035",
+      "name": "PSPLIB Task 35",
+      "duration_days": 6,
+      "predecessors": [
+        "PSP-023"
+      ]
+    },
+    {
+      "activity_id": "PSP-036",
+      "name": "PSPLIB Task 36",
+      "duration_days": 9,
+      "predecessors": [
+        "PSP-033"
+      ]
+    },
+    {
+      "activity_id": "PSP-037",
+      "name": "PSPLIB Task 37",
+      "duration_days": 10,
+      "predecessors": [
+        "PSP-028",
+        "PSP-030"
+      ]
+    },
+    {
+      "activity_id": "PSP-038",
+      "name": "PSPLIB Task 38",
+      "duration_days": 9,
+      "predecessors": [
+        "PSP-006"
+      ]
+    },
+    {
+      "activity_id": "PSP-039",
+      "name": "PSPLIB Task 39",
+      "duration_days": 2,
+      "predecessors": [
+        "PSP-015"
+      ]
+    },
+    {
+      "activity_id": "PSP-040",
+      "name": "PSPLIB Task 40",
+      "duration_days": 8,
+      "predecessors": [
+        "PSP-039"
+      ]
+    },
+    {
+      "activity_id": "PSP-041",
+      "name": "PSPLIB Task 41",
+      "duration_days": 2,
+      "predecessors": [
+        "PSP-033"
+      ]
+    },
+    {
+      "activity_id": "PSP-042",
+      "name": "PSPLIB Task 42",
+      "duration_days": 2,
+      "predecessors": [
+        "PSP-030"
+      ]
+    },
+    {
+      "activity_id": "PSP-043",
+      "name": "PSPLIB Task 43",
+      "duration_days": 2,
+      "predecessors": [
+        "PSP-032",
+        "PSP-036"
+      ]
+    },
+    {
+      "activity_id": "PSP-044",
+      "name": "PSPLIB Task 44",
+      "duration_days": 8,
+      "predecessors": [
+        "PSP-013"
+      ]
+    },
+    {
+      "activity_id": "PSP-045",
+      "name": "PSPLIB Task 45",
+      "duration_days": 2,
+      "predecessors": [
+        "PSP-033"
+      ]
+    },
+    {
+      "activity_id": "PSP-046",
+      "name": "PSPLIB Task 46",
+      "duration_days": 2,
+      "predecessors": [
+        "PSP-021"
+      ]
+    },
+    {
+      "activity_id": "PSP-047",
+      "name": "PSPLIB Task 47",
+      "duration_days": 1,
+      "predecessors": [
+        "PSP-038"
+      ]
+    },
+    {
+      "activity_id": "PSP-048",
+      "name": "PSPLIB Task 48",
+      "duration_days": 2,
+      "predecessors": [
+        "PSP-032",
+        "PSP-035"
+      ]
+    },
+    {
+      "activity_id": "PSP-049",
+      "name": "PSPLIB Task 49",
+      "duration_days": 7,
+      "predecessors": [
+        "PSP-043"
+      ]
+    },
+    {
+      "activity_id": "PSP-050",
+      "name": "PSPLIB Task 50",
+      "duration_days": 5,
+      "predecessors": [
+        "PSP-049"
+      ]
+    },
+    {
+      "activity_id": "PSP-051",
+      "name": "PSPLIB Task 51",
+      "duration_days": 7,
+      "predecessors": [
+        "PSP-017"
+      ]
+    },
+    {
+      "activity_id": "PSP-052",
+      "name": "PSPLIB Task 52",
+      "duration_days": 2,
+      "predecessors": [
+        "PSP-049"
+      ]
+    },
+    {
+      "activity_id": "PSP-053",
+      "name": "PSPLIB Task 53",
+      "duration_days": 9,
+      "predecessors": [
+        "PSP-010"
+      ]
+    },
+    {
+      "activity_id": "PSP-054",
+      "name": "PSPLIB Task 54",
+      "duration_days": 9,
+      "predecessors": [
+        "PSP-039",
+        "PSP-053"
+      ]
+    },
+    {
+      "activity_id": "PSP-055",
+      "name": "PSPLIB Task 55",
+      "duration_days": 1,
+      "predecessors": [
+        "PSP-034"
+      ]
+    },
+    {
+      "activity_id": "PSP-056",
+      "name": "PSPLIB Task 56",
+      "duration_days": 10,
+      "predecessors": [
+        "PSP-022"
+      ]
+    },
+    {
+      "activity_id": "PSP-057",
+      "name": "PSPLIB Task 57",
+      "duration_days": 10,
+      "predecessors": [
+        "PSP-046"
+      ]
+    },
+    {
+      "activity_id": "PSP-058",
+      "name": "PSPLIB Task 58",
+      "duration_days": 8,
+      "predecessors": [
+        "PSP-020",
+        "PSP-047"
+      ]
+    },
+    {
+      "activity_id": "PSP-059",
+      "name": "PSPLIB Task 59",
+      "duration_days": 9,
+      "predecessors": [
+        "PSP-009",
+        "PSP-056"
+      ]
+    },
+    {
+      "activity_id": "PSP-060",
+      "name": "PSPLIB Task 60",
+      "duration_days": 3,
+      "predecessors": [
+        "PSP-008"
+      ]
+    },
+    {
+      "activity_id": "PSP-061",
+      "name": "PSPLIB Task 61",
+      "duration_days": 4,
+      "predecessors": [
+        "PSP-018"
+      ]
+    },
+    {
+      "activity_id": "PSP-062",
+      "name": "PSPLIB Task 62",
+      "duration_days": 2,
+      "predecessors": [
+        "PSP-055"
+      ]
+    },
+    {
+      "activity_id": "PSP-063",
+      "name": "PSPLIB Task 63",
+      "duration_days": 7,
+      "predecessors": [
+        "PSP-052"
+      ]
+    },
+    {
+      "activity_id": "PSP-064",
+      "name": "PSPLIB Task 64",
+      "duration_days": 10,
+      "predecessors": [
+        "PSP-035"
+      ]
+    },
+    {
+      "activity_id": "PSP-065",
+      "name": "PSPLIB Task 65",
+      "duration_days": 2,
+      "predecessors": [
+        "PSP-002"
+      ]
+    },
+    {
+      "activity_id": "PSP-066",
+      "name": "PSPLIB Task 66",
+      "duration_days": 5,
+      "predecessors": [
+        "PSP-014"
+      ]
+    },
+    {
+      "activity_id": "PSP-067",
+      "name": "PSPLIB Task 67",
+      "duration_days": 5,
+      "predecessors": [
+        "PSP-051",
+        "PSP-062"
+      ]
+    },
+    {
+      "activity_id": "PSP-068",
+      "name": "PSPLIB Task 68",
+      "duration_days": 3,
+      "predecessors": [
+        "PSP-061"
+      ]
+    },
+    {
+      "activity_id": "PSP-069",
+      "name": "PSPLIB Task 69",
+      "duration_days": 2,
+      "predecessors": [
+        "PSP-021"
+      ]
+    },
+    {
+      "activity_id": "PSP-070",
+      "name": "PSPLIB Task 70",
+      "duration_days": 6,
+      "predecessors": [
+        "PSP-046"
+      ]
+    },
+    {
+      "activity_id": "PSP-071",
+      "name": "PSPLIB Task 71",
+      "duration_days": 3,
+      "predecessors": [
+        "PSP-010",
+        "PSP-045",
+        "PSP-060"
+      ]
+    },
+    {
+      "activity_id": "PSP-072",
+      "name": "PSPLIB Task 72",
+      "duration_days": 7,
+      "predecessors": [
+        "PSP-038"
+      ]
+    },
+    {
+      "activity_id": "PSP-073",
+      "name": "PSPLIB Task 73",
+      "duration_days": 6,
+      "predecessors": [
+        "PSP-018"
+      ]
+    },
+    {
+      "activity_id": "PSP-074",
+      "name": "PSPLIB Task 74",
+      "duration_days": 1,
+      "predecessors": [
+        "PSP-040",
+        "PSP-063"
+      ]
+    },
+    {
+      "activity_id": "PSP-075",
+      "name": "PSPLIB Task 75",
+      "duration_days": 7,
+      "predecessors": [
+        "PSP-002",
+        "PSP-042"
+      ]
+    },
+    {
+      "activity_id": "PSP-076",
+      "name": "PSPLIB Task 76",
+      "duration_days": 5,
+      "predecessors": [
+        "PSP-020"
+      ]
+    },
+    {
+      "activity_id": "PSP-077",
+      "name": "PSPLIB Task 77",
+      "duration_days": 4,
+      "predecessors": [
+        "PSP-022",
+        "PSP-026",
+        "PSP-043"
+      ]
+    },
+    {
+      "activity_id": "PSP-078",
+      "name": "PSPLIB Task 78",
+      "duration_days": 5,
+      "predecessors": [
+        "PSP-013",
+        "PSP-048"
+      ]
+    },
+    {
+      "activity_id": "PSP-079",
+      "name": "PSPLIB Task 79",
+      "duration_days": 6,
+      "predecessors": [
+        "PSP-067",
+        "PSP-073"
+      ]
+    },
+    {
+      "activity_id": "PSP-080",
+      "name": "PSPLIB Task 80",
+      "duration_days": 10,
+      "predecessors": [
+        "PSP-059"
+      ]
+    },
+    {
+      "activity_id": "PSP-081",
+      "name": "PSPLIB Task 81",
+      "duration_days": 1,
+      "predecessors": [
+        "PSP-071"
+      ]
+    },
+    {
+      "activity_id": "PSP-082",
+      "name": "PSPLIB Task 82",
+      "duration_days": 9,
+      "predecessors": [
+        "PSP-079"
+      ]
+    },
+    {
+      "activity_id": "PSP-083",
+      "name": "PSPLIB Task 83",
+      "duration_days": 1,
+      "predecessors": [
+        "PSP-019"
+      ]
+    },
+    {
+      "activity_id": "PSP-084",
+      "name": "PSPLIB Task 84",
+      "duration_days": 8,
+      "predecessors": [
+        "PSP-072"
+      ]
+    },
+    {
+      "activity_id": "PSP-085",
+      "name": "PSPLIB Task 85",
+      "duration_days": 6,
+      "predecessors": [
+        "PSP-025"
+      ]
+    },
+    {
+      "activity_id": "PSP-086",
+      "name": "PSPLIB Task 86",
+      "duration_days": 9,
+      "predecessors": [
+        "PSP-072",
+        "PSP-077"
+      ]
+    },
+    {
+      "activity_id": "PSP-087",
+      "name": "PSPLIB Task 87",
+      "duration_days": 2,
+      "predecessors": [
+        "PSP-058",
+        "PSP-074"
+      ]
+    },
+    {
+      "activity_id": "PSP-088",
+      "name": "PSPLIB Task 88",
+      "duration_days": 7,
+      "predecessors": [
+        "PSP-054"
+      ]
+    },
+    {
+      "activity_id": "PSP-089",
+      "name": "PSPLIB Task 89",
+      "duration_days": 3,
+      "predecessors": [
+        "PSP-080"
+      ]
+    },
+    {
+      "activity_id": "PSP-090",
+      "name": "PSPLIB Task 90",
+      "duration_days": 7,
+      "predecessors": [
+        "PSP-027",
+        "PSP-088"
+      ]
+    },
+    {
+      "activity_id": "PSP-091",
+      "name": "PSPLIB Task 91",
+      "duration_days": 10,
+      "predecessors": [
+        "PSP-044",
+        "PSP-051",
+        "PSP-074"
+      ]
+    },
+    {
+      "activity_id": "PSP-092",
+      "name": "PSPLIB Task 92",
+      "duration_days": 1,
+      "predecessors": [
+        "PSP-086"
+      ]
+    },
+    {
+      "activity_id": "PSP-093",
+      "name": "PSPLIB Task 93",
+      "duration_days": 5,
+      "predecessors": [
+        "PSP-065",
+        "PSP-068"
+      ]
+    },
+    {
+      "activity_id": "PSP-094",
+      "name": "PSPLIB Task 94",
+      "duration_days": 5,
+      "predecessors": [
+        "PSP-073"
+      ]
+    },
+    {
+      "activity_id": "PSP-095",
+      "name": "PSPLIB Task 95",
+      "duration_days": 3,
+      "predecessors": [
+        "PSP-038",
+        "PSP-070"
+      ]
+    },
+    {
+      "activity_id": "PSP-096",
+      "name": "PSPLIB Task 96",
+      "duration_days": 1,
+      "predecessors": [
+        "PSP-031"
+      ]
+    },
+    {
+      "activity_id": "PSP-097",
+      "name": "PSPLIB Task 97",
+      "duration_days": 3,
+      "predecessors": [
+        "PSP-022"
+      ]
+    },
+    {
+      "activity_id": "PSP-098",
+      "name": "PSPLIB Task 98",
+      "duration_days": 5,
+      "predecessors": [
+        "PSP-051",
+        "PSP-070",
+        "PSP-074"
+      ]
+    },
+    {
+      "activity_id": "PSP-099",
+      "name": "PSPLIB Task 99",
+      "duration_days": 5,
+      "predecessors": [
+        "PSP-005",
+        "PSP-096"
+      ]
+    },
+    {
+      "activity_id": "PSP-100",
+      "name": "PSPLIB Task 100",
+      "duration_days": 10,
+      "predecessors": [
+        "PSP-037",
+        "PSP-090",
+        "PSP-093"
+      ]
+    },
+    {
+      "activity_id": "PSP-101",
+      "name": "PSPLIB Task 101",
+      "duration_days": 6,
+      "predecessors": [
+        "PSP-025"
+      ]
+    },
+    {
+      "activity_id": "PSP-102",
+      "name": "PSPLIB Task 102",
+      "duration_days": 5,
+      "predecessors": [
+        "PSP-082",
+        "PSP-091"
+      ]
+    },
+    {
+      "activity_id": "PSP-103",
+      "name": "PSPLIB Task 103",
+      "duration_days": 8,
+      "predecessors": [
+        "PSP-056",
+        "PSP-081",
+        "PSP-099"
+      ]
+    },
+    {
+      "activity_id": "PSP-104",
+      "name": "PSPLIB Task 104",
+      "duration_days": 10,
+      "predecessors": [
+        "PSP-069"
+      ]
+    },
+    {
+      "activity_id": "PSP-105",
+      "name": "PSPLIB Task 105",
+      "duration_days": 10,
+      "predecessors": [
+        "PSP-055",
+        "PSP-087",
+        "PSP-103"
+      ]
+    },
+    {
+      "activity_id": "PSP-106",
+      "name": "PSPLIB Task 106",
+      "duration_days": 6,
+      "predecessors": [
+        "PSP-021",
+        "PSP-066"
+      ]
+    },
+    {
+      "activity_id": "PSP-107",
+      "name": "PSPLIB Task 107",
+      "duration_days": 2,
+      "predecessors": [
+        "PSP-089",
+        "PSP-097",
+        "PSP-102"
+      ]
+    },
+    {
+      "activity_id": "PSP-108",
+      "name": "PSPLIB Task 108",
+      "duration_days": 2,
+      "predecessors": [
+        "PSP-085"
+      ]
+    },
+    {
+      "activity_id": "PSP-109",
+      "name": "PSPLIB Task 109",
+      "duration_days": 2,
+      "predecessors": [
+        "PSP-064",
+        "PSP-106"
+      ]
+    },
+    {
+      "activity_id": "PSP-110",
+      "name": "PSPLIB Task 110",
+      "duration_days": 10,
+      "predecessors": [
+        "PSP-009",
+        "PSP-050"
+      ]
+    },
+    {
+      "activity_id": "PSP-111",
+      "name": "PSPLIB Task 111",
+      "duration_days": 1,
+      "predecessors": [
+        "PSP-061",
+        "PSP-101"
+      ]
+    },
+    {
+      "activity_id": "PSP-112",
+      "name": "PSPLIB Task 112",
+      "duration_days": 3,
+      "predecessors": [
+        "PSP-075",
+        "PSP-076",
+        "PSP-078"
+      ]
+    },
+    {
+      "activity_id": "PSP-113",
+      "name": "PSPLIB Task 113",
+      "duration_days": 4,
+      "predecessors": [
+        "PSP-059",
+        "PSP-079",
+        "PSP-110"
+      ]
+    },
+    {
+      "activity_id": "PSP-114",
+      "name": "PSPLIB Task 114",
+      "duration_days": 5,
+      "predecessors": [
+        "PSP-084",
+        "PSP-098"
+      ]
+    },
+    {
+      "activity_id": "PSP-115",
+      "name": "PSPLIB Task 115",
+      "duration_days": 9,
+      "predecessors": [
+        "PSP-073",
+        "PSP-104",
+        "PSP-105"
+      ]
+    },
+    {
+      "activity_id": "PSP-116",
+      "name": "PSPLIB Task 116",
+      "duration_days": 3,
+      "predecessors": [
+        "PSP-041",
+        "PSP-107",
+        "PSP-112"
+      ]
+    },
+    {
+      "activity_id": "PSP-117",
+      "name": "PSPLIB Task 117",
+      "duration_days": 1,
+      "predecessors": [
+        "PSP-092",
+        "PSP-113",
+        "PSP-116"
+      ]
+    },
+    {
+      "activity_id": "PSP-118",
+      "name": "PSPLIB Task 118",
+      "duration_days": 10,
+      "predecessors": [
+        "PSP-083",
+        "PSP-094",
+        "PSP-095"
+      ]
+    },
+    {
+      "activity_id": "PSP-119",
+      "name": "PSPLIB Task 119",
+      "duration_days": 3,
+      "predecessors": [
+        "PSP-100",
+        "PSP-109",
+        "PSP-111"
+      ]
+    },
+    {
+      "activity_id": "PSP-120",
+      "name": "PSPLIB Task 120",
+      "duration_days": 8,
+      "predecessors": [
+        "PSP-114",
+        "PSP-115",
+        "PSP-118"
+      ]
+    },
+    {
+      "activity_id": "PSP-121",
+      "name": "PSPLIB Task 121",
+      "duration_days": 9,
+      "predecessors": [
+        "PSP-057",
+        "PSP-108",
+        "PSP-117"
+      ]
+    },
+    {
+      "activity_id": "PSP-122",
+      "name": "PSPLIB Task 122",
+      "duration_days": 1,
+      "predecessors": [
+        "PSP-119",
+        "PSP-120",
+        "PSP-121"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "item_id": "WRK-001",
+      "item_type": "submittal",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-001",
+      "vendor_email": "tender-v-001@public-works.example",
+      "activity_id": "PSP-002",
+      "due_day": 1,
+      "description": "16/15 Refurbishment of Footbridge [CPV:45221113 | Tender:5111abe3-c86]"
+    },
+    {
+      "item_id": "WRK-002",
+      "item_type": "purchase_order",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-002",
+      "vendor_email": "tender-v-002@public-works.example",
+      "activity_id": "PSP-004",
+      "due_day": 13,
+      "description": "16/16 Demolition of Flats & Shops, Phase 2, Tinkers Green Estate, Tamworth [CPV:45111000 | Tender:78f41305-c50]"
+    },
+    {
+      "item_id": "WRK-003",
+      "item_type": "submittal",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-003",
+      "vendor_email": "tender-v-003@public-works.example",
+      "activity_id": "PSP-006",
+      "due_day": 10,
+      "description": "16/15 Refurbishment of Footbridge [CPV:45221113 | Tender:84f9cd8c-9e9]"
+    },
+    {
+      "item_id": "WRK-004",
+      "item_type": "purchase_order",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-004",
+      "vendor_email": "tender-v-004@public-works.example",
+      "activity_id": "PSP-008",
+      "due_day": 15,
+      "description": "16/11 New Build Housing to Former Garage Sites [CPV:45211100,45111200 | Tender:85112e2b-96a]"
+    },
+    {
+      "item_id": "WRK-005",
+      "item_type": "submittal",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-005",
+      "vendor_email": "tender-v-005@public-works.example",
+      "activity_id": "PSP-010",
+      "due_day": 1,
+      "description": "15/29 The Refurbishment of the 6th Floor of Marmion House [CPV:45400000 | Tender:9316cf95-44d]"
+    },
+    {
+      "item_id": "WRK-006",
+      "item_type": "purchase_order",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-006",
+      "vendor_email": "tender-v-006@public-works.example",
+      "activity_id": "PSP-012",
+      "due_day": 17,
+      "description": "15/19 The Design & Renewal of a Gas Fired Central Heating System in a Sheltered  [CPV:45331110 | Tender:7643ea50-0d5]"
+    },
+    {
+      "item_id": "WRK-007",
+      "item_type": "submittal",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-007",
+      "vendor_email": "tender-v-007@public-works.example",
+      "activity_id": "PSP-014",
+      "due_day": 1,
+      "description": "15/30 The Demolition of Flats on Tinkers Green Estate, Tamworth [CPV:45111000 | Tender:1c140157-75e]"
+    },
+    {
+      "item_id": "WRK-008",
+      "item_type": "purchase_order",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-008",
+      "vendor_email": "tender-v-008@public-works.example",
+      "activity_id": "PSP-016",
+      "due_day": 12,
+      "description": "17/04 Internal & External Refurbishment Works to High Rise Blocks [CPV:45453000 | Tender:7f813c29-95f]"
+    },
+    {
+      "item_id": "WRK-009",
+      "item_type": "submittal",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-009",
+      "vendor_email": "tender-v-009@public-works.example",
+      "activity_id": "PSP-018",
+      "due_day": 9,
+      "description": "17/15 High Rise Sprinkler Systems [CPV:45332200 | Tender:6abe8394-dc3]"
+    },
+    {
+      "item_id": "WRK-010",
+      "item_type": "purchase_order",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-010",
+      "vendor_email": "tender-v-010@public-works.example",
+      "activity_id": "PSP-020",
+      "due_day": 14,
+      "description": "QQ18/013 Refurbishment of a Balcony Walkway and Parapet Wall at the Exley Centre [CPV:45453100 | Tender:a2407b9c-fc5]"
+    },
+    {
+      "item_id": "WRK-011",
+      "item_type": "submittal",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-011",
+      "vendor_email": "tender-v-011@public-works.example",
+      "activity_id": "PSP-022",
+      "due_day": 1,
+      "description": "19/007 Removal of Silt from Belgrave Balancing Ponds [CPV:45252124 | Tender:6138d957-073]"
+    },
+    {
+      "item_id": "WRK-012",
+      "item_type": "purchase_order",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-012",
+      "vendor_email": "tender-v-012@public-works.example",
+      "activity_id": "PSP-024",
+      "due_day": 16,
+      "description": "19/001 Housing Planned Works & Housing Response Repairs [CPV:45000000,45453100,45454100,50531200,50116100,45431000,45410000,45262500,50800000,45330000,50720000,45215210,45422100,45440000,50000000,50531100,45421000,45451000 | Tender:ae9c4d8a-f60]"
+    },
+    {
+      "item_id": "WRK-013",
+      "item_type": "submittal",
+      "vendor": "Selwood Housing Group",
+      "vendor_id": "V-013",
+      "vendor_email": "tender-v-013@public-works.example",
+      "activity_id": "PSP-026",
+      "due_day": 1,
+      "description": "Lintel repairs and associated works [CPV:45453100 | Tender:71586e7d-3f9]"
+    },
+    {
+      "item_id": "WRK-014",
+      "item_type": "purchase_order",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-014",
+      "vendor_email": "tender-v-014@public-works.example",
+      "activity_id": "PSP-028",
+      "due_day": 18,
+      "description": "18/014 Removal of Silt from Belgrave Balancing Ponds [CPV:45252124 | Tender:2d7774f6-983]"
+    },
+    {
+      "item_id": "WRK-015",
+      "item_type": "submittal",
+      "vendor": "Selwood Housing Group",
+      "vendor_id": "V-015",
+      "vendor_email": "tender-v-015@public-works.example",
+      "activity_id": "PSP-030",
+      "due_day": 1,
+      "description": "Selwood Housing Flat roofing tender [CPV:45000000 | Tender:2135a256-64c]"
+    },
+    {
+      "item_id": "WRK-016",
+      "item_type": "purchase_order",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-001",
+      "vendor_email": "tender-v-001@public-works.example",
+      "activity_id": "PSP-032",
+      "due_day": 13,
+      "description": "Selwood Housing pitched roofing tender [CPV:45260000,45261212,45261210,45261920,45261211,45261910,45261900 | Tender:9cdfe286-60a]"
+    },
+    {
+      "item_id": "WRK-017",
+      "item_type": "submittal",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-002",
+      "vendor_email": "tender-v-002@public-works.example",
+      "activity_id": "PSP-034",
+      "due_day": 1,
+      "description": "Foster Care Services. [CPV:45112710,85311300,85311000,85300000 | Tender:45821632-c15]"
+    },
+    {
+      "item_id": "WRK-018",
+      "item_type": "purchase_order",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-003",
+      "vendor_email": "tender-v-003@public-works.example",
+      "activity_id": "PSP-036",
+      "due_day": 15,
+      "description": "Foster Care Services. [CPV:45112710,85311300,85311000,85300000 | Tender:45821632-c15]"
+    },
+    {
+      "item_id": "WRK-019",
+      "item_type": "submittal",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-004",
+      "vendor_email": "tender-v-004@public-works.example",
+      "activity_id": "PSP-038",
+      "due_day": 1,
+      "description": "Foster Care Services. [CPV:45112710,85311300,85311000,85300000 | Tender:45821632-c15]"
+    },
+    {
+      "item_id": "WRK-020",
+      "item_type": "purchase_order",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-005",
+      "vendor_email": "tender-v-005@public-works.example",
+      "activity_id": "PSP-040",
+      "due_day": 17,
+      "description": "Foster Care Services. [CPV:45112710,85311300,85311000,85300000 | Tender:45821632-c15]"
+    },
+    {
+      "item_id": "WRK-021",
+      "item_type": "submittal",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-006",
+      "vendor_email": "tender-v-006@public-works.example",
+      "activity_id": "PSP-042",
+      "due_day": 1,
+      "description": "Foster Care Services. [CPV:45112710,85311300,85311000,85300000 | Tender:45821632-c15]"
+    },
+    {
+      "item_id": "WRK-022",
+      "item_type": "purchase_order",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-007",
+      "vendor_email": "tender-v-007@public-works.example",
+      "activity_id": "PSP-044",
+      "due_day": 12,
+      "description": "Foster Care Services. [CPV:45112710,85311300,85311000,85300000 | Tender:45821632-c15]"
+    },
+    {
+      "item_id": "WRK-023",
+      "item_type": "submittal",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-008",
+      "vendor_email": "tender-v-008@public-works.example",
+      "activity_id": "PSP-046",
+      "due_day": 1,
+      "description": "Foster Care Services. [CPV:45112710,85311300,85311000,85300000 | Tender:45821632-c15]"
+    },
+    {
+      "item_id": "WRK-024",
+      "item_type": "purchase_order",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-009",
+      "vendor_email": "tender-v-009@public-works.example",
+      "activity_id": "PSP-048",
+      "due_day": 14,
+      "description": "Foster Care Services. [CPV:45112710,85311300,85311000,85300000 | Tender:45821632-c15]"
+    },
+    {
+      "item_id": "WRK-025",
+      "item_type": "submittal",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-010",
+      "vendor_email": "tender-v-010@public-works.example",
+      "activity_id": "PSP-050",
+      "due_day": 1,
+      "description": "Foster Care Services. [CPV:45112710,85311300,85311000,85300000 | Tender:45821632-c15]"
+    },
+    {
+      "item_id": "WRK-026",
+      "item_type": "purchase_order",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-011",
+      "vendor_email": "tender-v-011@public-works.example",
+      "activity_id": "PSP-052",
+      "due_day": 16,
+      "description": "Foster Care Services. [CPV:45112710,85311300,85311000,85300000 | Tender:45821632-c15]"
+    },
+    {
+      "item_id": "WRK-027",
+      "item_type": "submittal",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-012",
+      "vendor_email": "tender-v-012@public-works.example",
+      "activity_id": "PSP-054",
+      "due_day": 1,
+      "description": "Civil Works Package 27 [CPV:72224000,74141400,74141200,74141100,74141000,74140000 | Tender:97dd0681-e53]"
+    },
+    {
+      "item_id": "WRK-028",
+      "item_type": "purchase_order",
+      "vendor": "Selwood Housing Group",
+      "vendor_id": "V-013",
+      "vendor_email": "tender-v-013@public-works.example",
+      "activity_id": "PSP-056",
+      "due_day": 18,
+      "description": "Civil Works Package 28 [CPV:45313100,36641000 | Tender:399114bd-406]"
+    },
+    {
+      "item_id": "WRK-029",
+      "item_type": "submittal",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-014",
+      "vendor_email": "tender-v-014@public-works.example",
+      "activity_id": "PSP-058",
+      "due_day": 1,
+      "description": "Civil Works Package 29 [CPV:45233120,66140000,45112000,45247110,45247270 | Tender:3ed7add2-517]"
+    },
+    {
+      "item_id": "WRK-030",
+      "item_type": "purchase_order",
+      "vendor": "Selwood Housing Group",
+      "vendor_id": "V-015",
+      "vendor_email": "tender-v-015@public-works.example",
+      "activity_id": "PSP-060",
+      "due_day": 13,
+      "description": "Civil Works Package 30 [CPV:63600000 | Tender:da79ee4f-760]"
+    },
+    {
+      "item_id": "WRK-031",
+      "item_type": "submittal",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-001",
+      "vendor_email": "tender-v-001@public-works.example",
+      "activity_id": "PSP-062",
+      "due_day": 1,
+      "description": "Civil Works Package 31 [CPV:45262310,45112700,45112712,45223500 | Tender:1cdc1482-470]"
+    },
+    {
+      "item_id": "WRK-032",
+      "item_type": "purchase_order",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-002",
+      "vendor_email": "tender-v-002@public-works.example",
+      "activity_id": "PSP-064",
+      "due_day": 15,
+      "description": "Civil Works Package 32 [CPV:74323100,45262100,45262120,45262110 | Tender:507f3e4a-95f]"
+    },
+    {
+      "item_id": "WRK-033",
+      "item_type": "submittal",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-003",
+      "vendor_email": "tender-v-003@public-works.example",
+      "activity_id": "PSP-066",
+      "due_day": 1,
+      "description": "Civil Works Package 33 [CPV:74700000,50720000,50710000,45320000,74722000,74750000,74760000 | Tender:a42a4ae0-bae]"
+    },
+    {
+      "item_id": "WRK-034",
+      "item_type": "purchase_order",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-004",
+      "vendor_email": "tender-v-004@public-works.example",
+      "activity_id": "PSP-068",
+      "due_day": 17,
+      "description": "Civil Works Package 34 [CPV:45421000,45421130,45432114,30231000 | Tender:c26454c6-833]"
+    },
+    {
+      "item_id": "WRK-035",
+      "item_type": "submittal",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-005",
+      "vendor_email": "tender-v-005@public-works.example",
+      "activity_id": "PSP-070",
+      "due_day": 1,
+      "description": "Civil Works Package 35 [CPV:45223810,66515200,66510000 | Tender:3707fc6e-9a6]"
+    },
+    {
+      "item_id": "WRK-036",
+      "item_type": "purchase_order",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-006",
+      "vendor_email": "tender-v-006@public-works.example",
+      "activity_id": "PSP-072",
+      "due_day": 12,
+      "description": "Civil Works Package 36 [CPV:45214600,60100000,60112000,34121100,45214500,45214630,45214610 | Tender:a923bd2a-862]"
+    },
+    {
+      "item_id": "WRK-037",
+      "item_type": "submittal",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-007",
+      "vendor_email": "tender-v-007@public-works.example",
+      "activity_id": "PSP-074",
+      "due_day": 11,
+      "description": "Civil Works Package 37 [CPV:45214220,50312310,32580000,51611000 | Tender:961068d2-207]"
+    },
+    {
+      "item_id": "WRK-038",
+      "item_type": "purchase_order",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-008",
+      "vendor_email": "tender-v-008@public-works.example",
+      "activity_id": "PSP-076",
+      "due_day": 14,
+      "description": "Civil Works Package 38 [CPV:71324000,45000000,45223500,45232130,45233200,45234116 | Tender:317753a4-f6a]"
+    },
+    {
+      "item_id": "WRK-039",
+      "item_type": "submittal",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-009",
+      "vendor_email": "tender-v-009@public-works.example",
+      "activity_id": "PSP-078",
+      "due_day": 1,
+      "description": "Civil Works Package 39 [CPV:45000000,45100000,45111000,45111200,45210000,45211000,45211300,09310000 | Tender:43ec06bb-c56]"
+    },
+    {
+      "item_id": "WRK-040",
+      "item_type": "purchase_order",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-010",
+      "vendor_email": "tender-v-010@public-works.example",
+      "activity_id": "PSP-080",
+      "due_day": 16,
+      "description": "Civil Works Package 40 [CPV:45212300,29541600 | Tender:dd807766-07c]"
+    },
+    {
+      "item_id": "WRK-041",
+      "item_type": "submittal",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-011",
+      "vendor_email": "tender-v-011@public-works.example",
+      "activity_id": "PSP-082",
+      "due_day": 1,
+      "description": "Civil Works Package 41 [CPV:74121210,74121230,45214200 | Tender:21bc0f97-1d0]"
+    },
+    {
+      "item_id": "WRK-042",
+      "item_type": "purchase_order",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-012",
+      "vendor_email": "tender-v-012@public-works.example",
+      "activity_id": "PSP-084",
+      "due_day": 18,
+      "description": "Civil Works Package 42 [CPV:45331100,33140000 | Tender:5d08ca52-501]"
+    },
+    {
+      "item_id": "WRK-043",
+      "item_type": "submittal",
+      "vendor": "Selwood Housing Group",
+      "vendor_id": "V-013",
+      "vendor_email": "tender-v-013@public-works.example",
+      "activity_id": "PSP-086",
+      "due_day": 1,
+      "description": "Civil Works Package 43 [CPV:45214000,50000000 | Tender:1cb294e6-e91]"
+    },
+    {
+      "item_id": "WRK-044",
+      "item_type": "purchase_order",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-014",
+      "vendor_email": "tender-v-014@public-works.example",
+      "activity_id": "PSP-088",
+      "due_day": 13,
+      "description": "Civil Works Package 44 [CPV:45212340,70000000,45442110,45453100,45261410 | Tender:311043ed-819]"
+    },
+    {
+      "item_id": "WRK-045",
+      "item_type": "submittal",
+      "vendor": "Selwood Housing Group",
+      "vendor_id": "V-015",
+      "vendor_email": "tender-v-015@public-works.example",
+      "activity_id": "PSP-090",
+      "due_day": 1,
+      "description": "Civil Works Package 45 [CPV:45215130,74200000 | Tender:0f4f42bb-d63]"
+    },
+    {
+      "item_id": "WRK-046",
+      "item_type": "purchase_order",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-001",
+      "vendor_email": "tender-v-001@public-works.example",
+      "activity_id": "PSP-092",
+      "due_day": 15,
+      "description": "Civil Works Package 46 [CPV:45214200,72316000 | Tender:d1a44260-f7f]"
+    },
+    {
+      "item_id": "WRK-047",
+      "item_type": "submittal",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-002",
+      "vendor_email": "tender-v-002@public-works.example",
+      "activity_id": "PSP-094",
+      "due_day": 1,
+      "description": "Civil Works Package 47 [CPV:45341000,80510000 | Tender:e29a7cd7-b75]"
+    },
+    {
+      "item_id": "WRK-048",
+      "item_type": "purchase_order",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-003",
+      "vendor_email": "tender-v-003@public-works.example",
+      "activity_id": "PSP-096",
+      "due_day": 17,
+      "description": "Civil Works Package 48 [CPV:79211110,45214200 | Tender:44de08f8-31a]"
+    },
+    {
+      "item_id": "WRK-049",
+      "item_type": "submittal",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-004",
+      "vendor_email": "tender-v-004@public-works.example",
+      "activity_id": "PSP-098",
+      "due_day": 1,
+      "description": "Civil Works Package 49 [CPV:45212000,45212100,45212110,45212200,45212212,45212220,45212225,45212230,09123000,09100000 | Tender:4c59d3e5-859]"
+    },
+    {
+      "item_id": "WRK-050",
+      "item_type": "purchase_order",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-005",
+      "vendor_email": "tender-v-005@public-works.example",
+      "activity_id": "PSP-100",
+      "due_day": 12,
+      "description": "UK-East Kilbride: Ghana Accountability and Responsiveness Initiative (GHARI). [CPV:79411000,45210000 | Tender:8e33e422-015]"
+    },
+    {
+      "item_id": "WRK-051",
+      "item_type": "submittal",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-006",
+      "vendor_email": "tender-v-006@public-works.example",
+      "activity_id": "PSP-102",
+      "due_day": 12,
+      "description": "D\u00c3\u00a4mmung. [CPV:45321000 | Tender:db7deeae-44e]"
+    },
+    {
+      "item_id": "WRK-052",
+      "item_type": "purchase_order",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-007",
+      "vendor_email": "tender-v-007@public-works.example",
+      "activity_id": "PSP-104",
+      "due_day": 14,
+      "description": "Grundschule Quartierszentrum mit Zweifachsporthalle, Landschaftsbauarbeiten, G24 [CPV:45112700,72315100,72317000,45210000,45214000,48820000,48823000,48825000 | Tender:23587de1-8ee]"
+    },
+    {
+      "item_id": "WRK-053",
+      "item_type": "submittal",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-008",
+      "vendor_email": "tender-v-008@public-works.example",
+      "activity_id": "PSP-106",
+      "due_day": 1,
+      "description": "Medienversorgung [CPV:90919300 | Tender:9144916f-c2d]"
+    },
+    {
+      "item_id": "WRK-054",
+      "item_type": "purchase_order",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-009",
+      "vendor_email": "tender-v-009@public-works.example",
+      "activity_id": "PSP-108",
+      "due_day": 16,
+      "description": "Sp\u00c3\u00bclk\u00c3\u00bcche Laborbau Nassforschung \u00e2\u20ac\u201c Maschinen und Transportsystem [CPV:45214630,39330000,45000000 | Tender:63d7c61b-8a8]"
+    },
+    {
+      "item_id": "WRK-055",
+      "item_type": "submittal",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-010",
+      "vendor_email": "tender-v-010@public-works.example",
+      "activity_id": "PSP-110",
+      "due_day": 1,
+      "description": "Civil Works Package 55 [CPV:44211100,45212212 | Tender:159b710f-10e]"
+    },
+    {
+      "item_id": "WRK-056",
+      "item_type": "purchase_order",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-011",
+      "vendor_email": "tender-v-011@public-works.example",
+      "activity_id": "PSP-112",
+      "due_day": 18,
+      "description": "UK \u00e2\u20ac\u201c (Bedford): Area 8 Asset Support Contract. [CPV:42522000,45233139,45221100,45316200,71300000,45310000,71320000,34923000,45233130,71322500,45233140,71322000,45233141,45223200,45233210 | Tender:26097448-2f0]"
+    },
+    {
+      "item_id": "WRK-057",
+      "item_type": "submittal",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-012",
+      "vendor_email": "tender-v-012@public-works.example",
+      "activity_id": "PSP-114",
+      "due_day": 1,
+      "description": "Tender for the design, manufacture and construction of a power station in Gibral [CPV:31120000,31121100,31214520,31213400,45251100 | Tender:36edc880-140]"
+    },
+    {
+      "item_id": "WRK-058",
+      "item_type": "purchase_order",
+      "vendor": "Selwood Housing Group",
+      "vendor_id": "V-013",
+      "vendor_email": "tender-v-013@public-works.example",
+      "activity_id": "PSP-116",
+      "due_day": 13,
+      "description": "Civil Works Package 58 [CPV:45233293,28120000,45420000,26111300,50532000,31624000,45440000 | Tender:9e18f81a-cb0]"
+    },
+    {
+      "item_id": "WRK-059",
+      "item_type": "submittal",
+      "vendor": "Tamworth Borough Council",
+      "vendor_id": "V-014",
+      "vendor_email": "tender-v-014@public-works.example",
+      "activity_id": "PSP-118",
+      "due_day": 1,
+      "description": "Tender for admission to a framework for the supply of manned and unmanned plant  [CPV:45500000,45510000,43300000,77111000 | Tender:1a696682-9cd]"
+    },
+    {
+      "item_id": "WRK-060",
+      "item_type": "purchase_order",
+      "vendor": "Selwood Housing Group",
+      "vendor_id": "V-015",
+      "vendor_email": "tender-v-015@public-works.example",
+      "activity_id": "PSP-120",
+      "due_day": 15,
+      "description": "Tender for admission to a framework for the supply of manned and unmanned plant  [CPV:45500000,45510000,43300000,77111000 | Tender:1a696682-9cd]"
+    }
+  ]
+}

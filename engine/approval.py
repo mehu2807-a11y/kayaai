@@ -88,7 +88,7 @@ class ApprovalGate:
             ts_sim=ts_sim
         )
 
-        # Append approval requested event
+        # Append approval requested event (embed ts_sim inside payload too for fast lookup)
         event = Event(
             seq=0,
             ts_sim=ts_sim,
@@ -100,7 +100,8 @@ class ApprovalGate:
                 "target": target,
                 "payload": payload,
                 "status": status.value,
-                "auto_approved": self.auto_approve_in_tests
+                "auto_approved": self.auto_approve_in_tests,
+                "ts_sim": ts_sim,
             }, sort_keys=True),
             idem_key=f"approval-{approval_id}"
         )
@@ -166,6 +167,7 @@ class ApprovalGate:
         events = self.event_store.get_all_events(job_id)
 
         approval_data = None
+        approval_ts_sim = 0
         decision_data = None
 
         for event in events:
@@ -173,9 +175,10 @@ class ApprovalGate:
                 payload = json.loads(event.payload_json)
                 if payload.get("approval_id") == approval_id:
                     approval_data = payload
+                    approval_ts_sim = payload.get("ts_sim", event.ts_sim)
             elif event.type == "approval_decided":
                 payload = json.loads(event.payload_json)
-                if payload.get("approval_id") == approval_id:
+                if payload.get("approval_id") == approval_id and decision_data is None:
                     decision_data = payload
 
         if approval_data is None:
@@ -188,7 +191,7 @@ class ApprovalGate:
             reason = decision_data.get("reason")
         else:
             status = ApprovalStatus(approval_data.get("status", "pending"))
-            decided_by = None
+            decided_by = "auto-approve-test" if approval_data.get("auto_approved") else None
             reason = None
 
         return ApprovalRecord(
@@ -198,7 +201,7 @@ class ApprovalGate:
             target=approval_data.get("target", ""),
             status=status,
             decided_by=decided_by,
-            ts_sim=approval_data.get("ts_sim", 0),
+            ts_sim=approval_ts_sim,
             reason=reason
         )
 
